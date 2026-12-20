@@ -16,7 +16,7 @@ Worship Manager is church presentation software built for the people running the
 
 ## Install Worship Manager
 
-1. Go to the [Download](/download) page and pick your OS (Windows or Linux).
+1. Go to the [Download](/download) page and pick your OS (Windows, macOS or Linux).
 2. Run the installer and open the app.
 
 ### Extra software you may need
