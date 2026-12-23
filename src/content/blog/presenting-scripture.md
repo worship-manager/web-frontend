@@ -3,8 +3,8 @@ draft: false
 title: "Presenting Scripture with Worship Manager"
 snippet: "Navigate books, chapters, and verses, switch translations, and style Bible overlays for the screen"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/presenting-scripture.webp",
+    alt: "Psalm 23 in the Bible tab, with verse 1 on the display"
 }
 publishDate: "2026-06-27 12:00"
 category: "Tutorials"

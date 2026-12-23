@@ -3,8 +3,8 @@ draft: false
 title: "Preview vs Program: How Worship Manager’s Dual Output Works"
 snippet: "Understand Preview and Program so you can prepare the next slide without putting it live too early"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/preview-vs-program.webp",
+    alt: "Announcement slides in Preview while song lyrics are in Program"
 }
 publishDate: "2026-06-13 12:00"
 category: "Tutorials"

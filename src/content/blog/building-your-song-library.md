@@ -3,8 +3,8 @@ draft: false
 title: "Building Your Song Library in Worship Manager"
 snippet: "Add, edit, pin, and present songs — plus tips for lyric slides that are easy to run live"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/building-your-song-library.webp",
+    alt: "Editing the verses of a song in Worship Manager"
 }
 publishDate: "2026-06-20 12:00"
 category: "Tutorials"

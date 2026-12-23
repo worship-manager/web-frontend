@@ -3,8 +3,8 @@ draft: false
 title: "Importing Media: Images, Videos, PDFs, and PowerPoints"
 snippet: "Bring welcome slides, lyric backgrounds, videos, and document decks into Worship Manager"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/importing-media.webp",
+    alt: "Images and an announcement deck in the Media tab"
 }
 publishDate: "2026-07-04 12:00"
 category: "Tutorials"

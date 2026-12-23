@@ -3,8 +3,8 @@ draft: false
 title: "Keyboard Shortcuts Every Operator Should Know"
 snippet: "Default Worship Manager keybinds for tabs and display actions — plus how to customize them"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/keyboard-shortcuts-cheat-sheet.webp",
+    alt: "Default tab shortcuts in Worship Manager settings"
 }
 publishDate: "2026-07-18 12:00"
 category: "Tips & Tricks"

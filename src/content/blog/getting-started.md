@@ -3,8 +3,8 @@ draft: false
 title: "Getting Started with Worship Manager: Your First Service"
 snippet: "Install Worship Manager, open a display, and run a simple Sunday flow with songs, scripture, and media"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/getting-started.webp",
+    alt: "Worship Manager presenting a song, with its lyrics in Program"
 }
 publishDate: "2026-06-06 12:00"
 category: "Tutorials"

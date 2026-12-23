@@ -3,8 +3,8 @@ draft: false
 title: "Syncing Songs Between Computers"
 snippet: "Share your Worship Manager song library from one machine to another with Sync Songs"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/syncing-songs-between-computers.webp",
+    alt: "Choosing songs to copy in the Sync Songs dialog"
 }
 publishDate: "2026-07-11 12:00"
 category: "Tutorials"

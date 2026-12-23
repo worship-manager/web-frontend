@@ -3,8 +3,8 @@ draft: false
 title: "Streaming with NDI Output"
 snippet: "Send Worship Manager’s display into OBS, vMix, and other NDI-ready tools for your live stream"
 image: {
-    src: "/opengraph.png",
-    alt: "Worship Manager"
+    src: "/blog/streaming-with-ndi.webp",
+    alt: "NDI output active in Worship Manager settings"
 }
 publishDate: "2026-07-25 12:00"
 category: "Features"
