@@ -1,0 +1,31 @@
+---
+/** A long page of plain text, written in Markdown: privacy and terms. */
+import Layout from "@layouts/Layout.astro";
+import { getFormattedDate } from "@utils/all";
+const { title, description, updated } = Astro.props.frontmatter;
+---
+
+<Layout title={title} description={description}>
+  <main class="wrap on-library legal">
+    <h1>{title}</h1>
+    <p class="quiet updated">Last updated <time datetime={updated}>{getFormattedDate(`${updated}T12:00`)}</time></p>
+    <div class="prose max-w-none"><slot /></div>
+  </main>
+</Layout>
+
+<style>
+  .legal {
+    max-width: 44rem;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  h1 {
+    font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+    line-height: 1.08;
+  }
+  .updated {
+    margin-block: 1rem 2rem;
+  }
+  .prose {
+    font-size: 1.0625rem;
+  }
+</style>
