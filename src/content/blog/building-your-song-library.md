@@ -43,7 +43,7 @@ Right-click the song title for context actions:
 
 - Edit the title and lyric blocks
 - Delete the song from the library
-- **Pin Song** for quick access in the Pinned tab
+- **Pin Song** for quick access in the Pinned panel
 
 After edits, the search list refreshes so your team always sees the latest version on that machine.
 
@@ -72,7 +72,7 @@ Changes apply to song overlays so you can match your church’s look without reb
 
 ## Pin songs you always use
 
-Right-click a song → **Pin Song**. Pinned items show up under the **Pinned** tab (`Ctrl + P`) for one-click access during service — great for the doxology, response songs, or anything that might appear out of order.
+Right-click a song → **Pin Song**. Pinned items show up in the **Pinned** panel at the top left for one-click access during service — great for the doxology, response songs, or anything that might appear out of order.
 
 ## Tips for a healthy library
 

@@ -20,7 +20,6 @@ All of these use **Ctrl** plus a letter (defaults below). Hover a tab to see its
 
 | Action | Default |
 | --- | --- |
-| Jump to Pinned | `Ctrl + P` |
 | Jump to Songs | `Ctrl + S` |
 | Jump to Bible | `Ctrl + B` |
 | Jump to Media | `Ctrl + M` |
@@ -43,7 +42,8 @@ All of these use **Ctrl** plus a letter (defaults below). Hover a tab to see its
 3. `Ctrl + X` → clear lyrics between songs if the background should stay
 4. `Ctrl + B` → scripture reading
 5. `Ctrl + D` → full clear before the message media
-6. `Ctrl + P` → jump to anything you pinned for curveballs
+
+For curveballs, click anything you pinned: the Pinned panel is always visible at the top left.
 
 Practice that sequence once in rehearsal and it becomes muscle memory.
 
@@ -52,10 +52,11 @@ Practice that sequence once in rehearsal and it becomes muscle memory.
 Defaults are sensible, but laptops and OS shortcuts sometimes collide. You can change every listed action:
 
 1. Open **Settings**.
-2. Find **Customise Keybinds**.
-3. Click the letter field for an action and type a new key.
+2. Find **Keyboard shortcuts**.
+3. Click the letter for an action and press a new key.
+4. Click **Save changes** at the top of Settings.
 
-Worship Manager saves the change immediately. It will reject a key that is already assigned to another action (`DUPLICATE_KEYBIND`), so each shortcut stays unique.
+If another action already uses that key, Worship Manager rejects it and tells you which one, so each shortcut stays unique.
 
 For a focused walkthrough with screenshots, see [Configuring Keybinds in Worship Manager](/blog/configuring-keybinds).
 
@@ -69,5 +70,5 @@ For a focused walkthrough with screenshots, see [Configuring Keybinds in Worship
 ## Next steps
 
 - Put the shortcuts to work in the [getting started](/blog/getting-started) service flow
-- Pin songs and verses so `Ctrl + P` always has somewhere useful to land
+- Pin songs and verses so they are always one click away
 - Read [Preview vs Program](/blog/preview-vs-program) so clears and presents stay intentional

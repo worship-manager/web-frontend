@@ -45,8 +45,9 @@ You can work with the selectors, or start typing while the Bible tab is open —
 
 1. Select the **book**.
 2. Select the **chapter**.
-3. Select or click the **verse**.
-4. The verse is sent to the display overlay (with a reference label).
+3. Select the **verse**. It is sent to the display overlay (with a reference label).
+
+You can also use the verse list: click a verse to select it, then click it again to put it on the display.
 
 Use previous / next navigation to walk through a reading without returning to search.
 
@@ -65,7 +66,7 @@ Same idea as songs: enable **Blank Display** for text-only Scripture, or leave i
 
 ## Pin verses you will revisit
 
-Right-click a verse → pin it. Pinned Scripture shows up under **Pinned** (`Ctrl + P`) with a clear label like `NIV John 3:16`. Handy when a message jumps between two or three texts.
+Right-click a verse → pin it. Pinned Scripture shows up in the **Pinned** panel at the top left with a clear label like `NIV John 3:16`. Handy when a message jumps between two or three texts.
 
 History also records recent verses, so if you need to go back mid-sermon you often do not need to re-navigate the whole book.
 

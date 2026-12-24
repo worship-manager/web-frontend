@@ -21,29 +21,27 @@ Worship Manager is church presentation software built for the people running the
 
 ### Extra software you may need
 
-Worship Manager uses a few helpers for documents and images:
+PowerPoint files need **LibreOffice**, which converts them for presenting. Images, videos, and PDFs work without it.
 
-- **Ghostscript** and **GraphicsMagick** — for PDFs and image processing
-- **LibreOffice** — for converting PowerPoint presentations
-
-On Debian-based Linux you can install them with:
+- **Windows** — the Worship Manager installer downloads and installs LibreOffice for you.
+- **macOS** — install it from [libreoffice.org](https://www.libreoffice.org/download/download-libreoffice/).
+- **Debian-based Linux** — install it from the terminal:
 
 ```bash
 sudo apt-get update
-sudo apt-get install ghostscript graphicsmagick libreoffice
+sudo apt-get install libreoffice
 ```
-
-On Windows, install each from its official site, and for GraphicsMagick make sure **Update executable search path** is ticked during setup.
 
 ## First launch
 
 When Worship Manager opens, you can sign in or choose **Continue as Guest**. Guest mode is enough for local songs, media, Bible, and the display window — useful if you just want to try things before creating an account.
 
-You will see three main areas:
+You will see four main areas:
 
-- **Preview** (left) — what you are preparing
-- **Program** (right) — what is currently on the output, with **PRESENT** / **STOP** and **CLEAR DISPLAY**
-- **Selectors** (bottom) — tabs for Pinned, Songs, Bible, Media, and History
+- **Pinned** (top left) — items you want within reach
+- **Preview** (top middle) — what you are preparing
+- **Program** (top right) — what is currently on the output, with **PRESENT** / **STOP** and **CLEAR DISPLAY**
+- **Selectors** (bottom) — tabs for Songs, Bible, Media, and History
 
 ## Open the display on your projector
 
@@ -74,7 +72,7 @@ Here is a short flow you can rehearse in a few minutes.
 
 1. Press `Ctrl + B` (or open the **Bible** tab).
 2. Pick a translation, book, chapter, and verse.
-3. Click the verse to put it on the display.
+3. Choosing the verse number puts it on the display. In the verse list, click a verse to select it, then click it again to show it.
 4. Use the arrow controls (or hotkeys while in Bible) to move to the next verse during the reading.
 
 ### 4. Clear between moments

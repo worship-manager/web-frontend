@@ -36,7 +36,7 @@ Worship Manager is built for the formats churches actually use:
 - **PDF** — imported and turned into navigable slides
 - **PowerPoint (PPTX)** — converted for presentation (LibreOffice is used under the hood)
 
-If PDF or PowerPoint import fails on a machine, double-check that Ghostscript, GraphicsMagick, and LibreOffice are installed — see the [getting started guide](/blog/getting-started).
+PDFs need no extra software. If a PowerPoint import fails, check that LibreOffice is installed — see the [getting started guide](/blog/getting-started).
 
 ## Import files
 
@@ -76,7 +76,7 @@ Contain is usually safest for slides with text. Cover works well for full-bleed 
 
 Right-click an image in the library for actions like:
 
-- **Pin** — keep it in the Pinned tab
+- **Pin** — keep it in the Pinned panel
 - Set as **Bible** or **Songs** overlay background
 
 That is an easy way to brand lyric and Scripture screens without rebuilding content every week.

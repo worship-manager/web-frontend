@@ -20,16 +20,16 @@ If you have used broadcast or live production tools, this will feel familiar. If
 
 At the top of the control window:
 
-- **Preview** sits on the left — thumbnails, video, or capture of what you selected last from the bottom tabs
+- **Preview** sits in the middle, beside your pinned items — thumbnails, video, or capture of what you selected last from the bottom tabs
 - **Program** sits on the right — a live miniature of the output, plus transport controls for video when needed
 
-Below that are your selectors: Pinned, Songs, Bible, Media, and History.
+Below that are your selectors: Songs, Bible, Media, and History.
 
 ## What Preview is for
 
-When you click a song lyric, a Bible verse, or a media file, Worship Manager updates **Preview** first. That lets you:
+When you click a media file, Worship Manager updates **Preview** first. Song lyrics and Bible verses skip Preview and go straight to Program. That lets you:
 
-- Confirm you picked the right file or verse
+- Confirm you picked the right file
 - Scrub through PDF / PowerPoint slide thumbnails
 - Check video or camera capture before it goes out
 - Choose a slide index for multi-page media
@@ -53,11 +53,11 @@ From the Program area you can:
 Use this loop every time:
 
 1. Select content in Songs, Bible, or Media
-2. Glance at **Preview** — is this the right thing?
+2. For media, glance at **Preview** — is this the right thing?
 3. Take it to the display / confirm it appears in **Program**
 4. Only then look away from the control screen
 
-For songs and Bible, clicking a lyric or verse updates the overlay on the live output. For media, selecting from Preview / Program is how you commit a background or slide. Practice once so you know exactly when something becomes live.
+For songs and Bible, clicking a lyric, or clicking a selected verse again, updates the overlay on the live output. For media, selecting from Preview / Program is how you commit a background or slide. Practice once so you know exactly when something becomes live.
 
 ## Clearing without panic
 
@@ -79,7 +79,7 @@ In Settings → Display, you can enable **Fade transitions when switching conten
 - **History** remembers recent songs, verses, and media so you can jump back without hunting again
 - **Pinned** is for items you know you will need mid-service — pin from the context menu on songs, verses, media, or capture devices
 
-Together with Preview/Program, those tabs keep the service calm even when the order changes.
+Together with Preview/Program, they keep the service calm even when the order changes.
 
 ## Next steps
 
