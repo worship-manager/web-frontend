@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Preview vs Program: How Worship Manager’s Dual Output Works"
-snippet: "Understand Preview and Program so you can prepare the next slide without putting it live too early"
+title: "Next, Preview and Room: what is live and what is not"
+snippet: "How to check a verse or slide before the room sees it, and which clicks go live at once"
 image: {
     src: "/blog/preview-vs-program.webp",
-    alt: "Announcement slides in Preview while song lyrics are in Program"
+    alt: "A verse waiting in Preview while another verse is live in the room"
 }
 publishDate: "2026-06-13 12:00"
 category: "Tutorials"
@@ -12,78 +12,70 @@ author: "Worship Manager"
 tags: [tutorial, preview, program, workflow]
 ---
 
-The most important habit in Worship Manager is treating **Preview** and **Program** as two different stages. Preview is where you prepare. Program is what the congregation sees when Present is running.
+There are two pictures at the top of Worship Manager. The one on the right, **Room**, is what people see. The one on the left is only for you.
 
-If you have used broadcast or live production tools, this will feel familiar. If not, this post will save you from accidental live mistakes.
+If you used a version before 0.10.0, Room is what was called Program.
 
-## The layout at a glance
+## Room
 
-At the top of the control window:
+**Room** shows what is on the room screen. While that screen is on, it has a blue outline and the word **Live**. When the screen is off, it says **Screen off**, and nothing you do reaches the projector.
 
-- **Preview** sits in the middle, beside your pinned items — thumbnails, video, or capture of what you selected last from the bottom tabs
-- **Program** sits on the right — a live miniature of the output, plus transport controls for video when needed
+You may also see **Live over NDI**. That means another program, such as OBS, is receiving the picture while the room screen is off.
 
-Below that are your selectors: Songs, Bible, Media, and History.
+## Next
 
-## What Preview is for
+When you are following a service, the picture on the left is called **Next**. It shows what the **Next** button will put up.
 
-When you click a media file, Worship Manager updates **Preview** first. Song lyrics and Bible verses skip Preview and go straight to Program. That lets you:
+<picture>
+  <source srcset="/blog/next-and-room-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/next-and-room.webp" alt="Next shows verse 2 of Amazing Grace while verse 1 is live in the room" width="1600" height="713" loading="lazy" />
+</picture>
 
-- Confirm you picked the right file
-- Scrub through PDF / PowerPoint slide thumbnails
-- Check video or camera capture before it goes out
-- Choose a slide index for multi-page media
+Click **Next**, or press Page Down, and it goes up in the room. The picture then moves on to whatever follows. **Back** goes to the one before.
 
-Nothing in Preview has to be live yet. Use it as your “next up” space.
+## Preview
 
-## What Program is for
+When you choose something yourself, from the Songs, Bible or Media tab, the picture on the left changes its name to **Preview**.
 
-**Program** mirrors the actual display output. When Present is on, this is effectively what is on the projector or NDI feed.
+<picture>
+  <source srcset="/blog/preview-vs-program-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/preview-vs-program.webp" alt="Preview shows verse 4 with Cancel and Show buttons while verse 1 stays live in the room" width="1600" height="713" loading="lazy" />
+</picture>
 
-From the Program area you can:
+The room has not changed. Check that it is the right verse, then click **Show** to put it up, or **Cancel** to go back to the service. Clicking the same verse a second time also shows it.
 
-- **PRESENT** / **STOP** — open or close the display window
-- **CLEAR DISPLAY** — remove background media and overlay text
-- **CLEAR OVERLAY** — remove only the text overlay (songs / scripture)
-- Step through multi-slide media with the previous / next arrows
-- Play, pause, seek, and adjust volume for videos
+## What goes up at once
 
-## A safe operator habit
+Some clicks skip the preview, because you have already decided:
 
-Use this loop every time:
+- the **Next** and **Back** buttons
+- an item in the service order
+- a slide in a deck you have opened in the Media tab
+- a verse number chosen in the Bible tab's fields
+- the next or previous verse with `Ctrl` and an arrow key
 
-1. Select content in Songs, Bible, or Media
-2. For media, glance at **Preview** — is this the right thing?
-3. Take it to the display / confirm it appears in **Program**
-4. Only then look away from the control screen
+You can have that last one preview first. The switch is in **Settings**, under **Screens**.
 
-For songs and Bible, clicking a lyric, or clicking a selected verse again, updates the overlay on the live output. For media, selecting from Preview / Program is how you commit a background or slide. Practice once so you know exactly when something becomes live.
+## Take something down
 
-## Clearing without panic
-
-Two clears cover most “oh no” moments:
-
-| Action | What it does |
+| Button | What it does |
 | --- | --- |
-| **CLEAR OVERLAY** | Removes song/scripture text; background media stays |
-| **CLEAR DISPLAY** | Clears both media and overlay |
+| **Clear words** | Takes away the song or verse. The slide or video behind it stays. |
+| **Clear everything** | Leaves the screen empty. |
 
-There are also keybinds for clear overlay, clear display, and toggle Present — see the [keyboard shortcuts cheat sheet](/blog/keyboard-shortcuts-cheat-sheet).
+Neither one changes your service. Click **Next** to carry on.
 
-## Fade transitions
+## Go back to something
 
-In Settings → Display, you can enable **Fade transitions when switching content**. When that is on, Worship Manager fades between overlays and media instead of hard-cutting. Useful for worship; turn it off if you need snappy announcement slides.
+The **History** tab lists what you have shown, newest first. Clicking something there opens it again but never puts it up, so you can look without anyone noticing.
 
-## History and Pinned as your safety net
+If you know you will need something out of order, right-click it and choose **Pin**. It waits in the **Pinned** tab beside the service.
 
-- **History** remembers recent songs, verses, and media so you can jump back without hunting again
-- **Pinned** is for items you know you will need mid-service — pin from the context menu on songs, verses, media, or capture devices
+## The stream has its own picture
 
-Together with Preview/Program, they keep the service calm even when the order changes.
+With a [license](/pricing) and the studio turned on, a third picture called **Stream** shows what people at home see. It can show a camera with the words over it while the room sees only the words.
 
-## Next steps
+## Where to go next
 
-- Walk through [your first service](/blog/getting-started) end to end
-- Customize overlays for [songs](/blog/building-your-song-library) and [scripture](/blog/presenting-scripture)
-
-Master Preview vs Program once, and every other feature becomes easier to trust live.
+- [Run a first service](/blog/getting-started)
+- [Keyboard shortcuts](/blog/keyboard-shortcuts-cheat-sheet)

@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Presenting Scripture with Worship Manager"
-snippet: "Navigate books, chapters, and verses, switch translations, and style Bible overlays for the screen"
+title: "Presenting scripture with Worship Manager"
+snippet: "Find a verse by its reference or its words, check it in the preview, and put it up in the room"
 image: {
     src: "/blog/presenting-scripture.webp",
-    alt: "Psalm 23 in the Bible tab, with verse 1 on the display"
+    alt: "Psalm 23 in the Bible tab, with verse 1 live"
 }
 publishDate: "2026-06-27 12:00"
 category: "Tutorials"
@@ -12,84 +12,71 @@ author: "Worship Manager"
 tags: [tutorial, bible, scripture]
 ---
 
-Putting Scripture on screen should be fast enough that it never interrupts the reading. Worship Manager’s Bible tab is built for that: pick a passage, click a verse, move on.
+The Bible tab finds a passage from a few letters, so you can keep up with a preacher who leaves the notes.
 
-## Open the Bible tab
+## Find a passage
 
-Press `Ctrl + B` or click **Bible**.
+Press `Ctrl + B` or click **Bible**, then click the box at the top left.
 
-You get:
+If you know the reference, type it short. `jn 3 16` finds John 3:16 and `ps 23` finds Psalm 23. Add a translation to look there instead, as in `jn 3 16 niv`.
 
-- Translation, book, chapter, and verse selectors
-- A **Blank Display** toggle
-- **Settings** for overlay appearance
-- A scrollable list of verses for the current chapter
+If you only remember the words, type those. Worship Manager lists the verses that have them.
+
+<picture>
+  <source srcset="/blog/find-verse-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/find-verse.webp" alt="Typing “for god so lo” lists John 3:16 first, followed by other verses with those words" width="2200" height="1120" loading="lazy" />
+</picture>
+
+Press `Enter` to preview the first one, or use the arrow keys to choose another. Press `Enter` again to put it up in the room.
+
+You can also pick the translation, book, chapter and verse from the fields under the box. Choosing a verse number there puts the verse up at once, without a preview.
+
+## Show verses one at a time
+
+The chapter you opened is listed on the right.
+
+<picture>
+  <source srcset="/blog/presenting-scripture-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/presenting-scripture.webp" alt="Psalm 23 in the Bible tab with verse 1 marked Live and verse 2 chosen" width="2200" height="774" loading="lazy" />
+</picture>
+
+1. Click a verse. It appears in **Preview**, where only you see it.
+2. Click it again, or click **Show**, to put it up in the room.
+
+To follow a reading, press `Ctrl + →` for the next verse and `Ctrl + ←` for the one before. These go up at once. If you would rather check each one first, open **Settings** and turn on **Also preview verses you step to with Ctrl+arrows**.
+
+**Clear words** takes the verse away and leaves the picture behind it. **Clear everything** empties the screen.
+
+## Plan a reading
+
+When you know the passage before the service, add it to the service order. Type the reference with its last verse, such as `jn 3 16-18`, and press `Shift + Enter`. On the day, **Next** goes through it verse by verse.
+
+To add a single verse, right-click it and choose **Add to service**.
+
+## Keep verses close
+
+If the sermon returns to the same text, right-click the verse and choose **Pin**. It stays in the **Pinned** tab beside the service.
+
+The **History** tab lists everything you have shown, newest first. Click a verse there to open it in the Bible tab. It does not go up until you show it.
 
 ## Choose a translation
 
-Worship Manager includes several common translations, including:
+Worship Manager has the KJV, NKJV, NIV, NLT, AMP, AMPC and TPT. Pick one in the first field under the box. You stay at the same passage when you change it.
 
-- KJV
-- NKJV
-- NIV
-- NLT
-- AMP
-- AMPC
-- TPT
+To show two translations together, click the gear at the top right of the tab to open **Scripture look**, and choose one under **Second translation**.
 
-Pick the one your church uses for the service (or match the preacher’s preference for that message). Switching translation reloads the books and keeps you in a sensible place in the text.
+## Change how verses look
 
-## Jump to a passage
+**Scripture look** also sets the position, font, size, color, shadow and background. The reference can go above or below the words, and you can leave out the name of the translation.
 
-You can work with the selectors, or start typing while the Bible tab is open — Worship Manager focuses the book field so you can move quickly.
+Check the size on the projector itself. Text that looks fine on a laptop can be hard to read on a bright wall.
 
-1. Select the **book**.
-2. Select the **chapter**.
-3. Select the **verse**. It is sent to the display overlay (with a reference label).
+## Let the app listen
 
-You can also use the verse list: click a verse to select it, then click it again to put it on the display.
+With a [license](/pricing), Worship Manager can listen to the sermon and suggest the verses the preacher reads or mentions. Only you see them until you show one. It works in English, and the sound never leaves your computer. Click the ear at the top of the window to turn it on.
 
-Use previous / next navigation to walk through a reading without returning to search.
+## Where to go next
 
-## Presenting during a reading
-
-Typical live flow:
-
-1. Land on the starting verse before the reader begins.
-2. Advance verse by verse as they read.
-3. **CLEAR OVERLAY** when the reading ends if you want the background to remain.
-4. Or **CLEAR DISPLAY** if the next moment needs a clean screen.
-
-### Blank Display
-
-Same idea as songs: enable **Blank Display** for text-only Scripture, or leave it off when a media background should show behind the verse.
-
-## Pin verses you will revisit
-
-Right-click a verse → pin it. Pinned Scripture shows up in the **Pinned** panel at the top left with a clear label like `NIV John 3:16`. Handy when a message jumps between two or three texts.
-
-History also records recent verses, so if you need to go back mid-sermon you often do not need to re-navigate the whole book.
-
-## Customize Scripture overlays
-
-Open **Settings** in the Bible tab. You can adjust:
-
-- Font, size, color, and text shadow
-- Alignment and on-screen position
-- Whether the reference label sits **above** or **below** the verse text
-- Background color, image, and background mode
-
-Take a minute before service to check readability on the actual projector — what looks fine on a laptop can be light on a bright sanctuary wall. Shadows and contrast help a lot.
-
-## Operator tips
-
-- Confirm the translation before the service starts
-- Pin the sermon’s main texts in order
-- Practice advancing through a long reading once
-- Keep clear-overlay on a keybind you can hit without looking
-
-## Next steps
-
-- Pair passages with [media backgrounds](/blog/importing-media)
-- Review [Preview vs Program](/blog/preview-vs-program) so verse changes feel intentional
-- Learn the [default shortcuts](/blog/keyboard-shortcuts-cheat-sheet) for jumping back to Bible quickly
+- [What Next, Preview and Room mean](/blog/preview-vs-program)
+- [Put a picture behind the words](/blog/importing-media)
+- [Keyboard shortcuts](/blog/keyboard-shortcuts-cheat-sheet)

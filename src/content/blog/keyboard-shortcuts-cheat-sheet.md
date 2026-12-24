@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Keyboard Shortcuts Every Operator Should Know"
-snippet: "Default Worship Manager keybinds for tabs and display actions — plus how to customize them"
+title: "Keyboard shortcuts for running a service"
+snippet: "The keys that move through a service, clear the screen and switch tabs"
 image: {
-    src: "/blog/keyboard-shortcuts-cheat-sheet.webp",
-    alt: "Default tab shortcuts in Worship Manager settings"
+    src: "/blog/next-and-room.webp",
+    alt: "The Next and Room pictures, with the buttons the shortcuts stand in for"
 }
 publishDate: "2026-07-18 12:00"
 category: "Tips & Tricks"
@@ -12,63 +12,62 @@ author: "Worship Manager"
 tags: [tips, keybinds, shortcuts, workflow]
 ---
 
-When the service is moving, the mouse is slow. Worship Manager’s shortcuts keep your hands on the keyboard for the actions you repeat every Sunday: switching tabs, clearing the screen, and toggling Present.
+You can run a whole service from the keyboard. These are the shortcuts Worship Manager starts with.
 
-All of these use **Ctrl** plus a letter (defaults below). Hover a tab to see its current shortcut tip as well.
+## Move through the service
 
-## Selector tab shortcuts
-
-| Action | Default |
+| Action | Keys |
 | --- | --- |
-| Jump to Songs | `Ctrl + S` |
-| Jump to Bible | `Ctrl + B` |
-| Jump to Media | `Ctrl + M` |
-| Jump to History | `Ctrl + H` |
+| Next | `Page Down` or `Ctrl + N` |
+| Previous | `Page Up` or `Ctrl + P` |
 
-## Display action shortcuts
+Presentation clickers send Page Up and Page Down, so most of them work as soon as you plug them in.
 
-| Action | Default |
+<picture>
+  <source srcset="/blog/next-and-room-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/next-and-room.webp" alt="The Next picture with Back and Next buttons, and the Room picture with Clear words and Clear everything" width="1600" height="713" loading="lazy" />
+</picture>
+
+## Control the screens
+
+| Action | Keys |
 | --- | --- |
-| Toggle Present | `Ctrl + T` |
-| Clear Display | `Ctrl + D` |
-| Clear Overlay Text | `Ctrl + X` |
+| Clear words | `Ctrl + X` |
+| Clear everything | `Ctrl + D` |
+| Room screen on or off | `Ctrl + T` |
+| Show the previewed words | `Ctrl + Enter` |
 
-**Clear Overlay** removes song/scripture text. **Clear Display** clears media and overlay together. **Toggle Present** opens or closes the display window — the same idea as the PRESENT / STOP button.
+**Clear words** takes away a song or a verse and leaves the slide or video behind it. **Clear everything** leaves the screen empty.
 
-## A fast live pattern
+## Switch tabs
 
-1. `Ctrl + M` → put up the welcome slide
-2. `Ctrl + S` → run the worship set lyric by lyric
-3. `Ctrl + X` → clear lyrics between songs if the background should stay
-4. `Ctrl + B` → scripture reading
-5. `Ctrl + D` → full clear before the message media
+| Tab | Keys |
+| --- | --- |
+| Songs | `Ctrl + S` |
+| Bible | `Ctrl + B` |
+| Media | `Ctrl + M` |
+| History | `Ctrl + H` |
 
-For curveballs, click anything you pinned: the Pinned panel is always visible at the top left.
+## Find and follow scripture
 
-Practice that sequence once in rehearsal and it becomes muscle memory.
+| Action | Keys |
+| --- | --- |
+| Preview the passage you typed | `Enter` |
+| Put it up in the room | `Enter` again |
+| Add it to the service instead | `Shift + Enter` |
+| Next verse | `Ctrl + →` |
+| Previous verse | `Ctrl + ←` |
 
-## Customize anything that fights your hands
+The verses you step to with the arrows go up at once.
 
-Defaults are sensible, but laptops and OS shortcuts sometimes collide. You can change every listed action:
+## Split a slide while typing a song
 
-1. Open **Settings**.
-2. Find **Keyboard shortcuts**.
-3. Click the letter for an action and press a new key.
-4. Click **Save changes** at the top of Settings.
+Put the cursor where the next slide should start and press `Ctrl + Enter`.
 
-If another action already uses that key, Worship Manager rejects it and tells you which one, so each shortcut stays unique.
+## If a shortcut does nothing
 
-For a focused walkthrough with screenshots, see [Configuring Keybinds in Worship Manager](/blog/configuring-keybinds).
+The `Ctrl` and letter shortcuts wait while you are typing in a box or have a window such as Settings open. Close the window, or click outside the box, and try again.
 
-## Tips
+## Change a shortcut
 
-- Prefer letters you can hit without looking (home-row adjacent helps)
-- Keep Clear Display on something hard to fat-finger mid-song
-- If you share a booth PC, print this cheat sheet until the team learns the defaults
-- Tab shortcuts + Pinned covers 90% of mid-service navigation
-
-## Next steps
-
-- Put the shortcuts to work in the [getting started](/blog/getting-started) service flow
-- Pin songs and verses so they are always one click away
-- Read [Preview vs Program](/blog/preview-vs-program) so clears and presents stay intentional
+The shortcuts for tabs, screens and the service can be changed in **Settings**, under **Keyboard shortcuts**. The [guide to changing them](/blog/configuring-keybinds) has pictures of each step. `Page Up`, `Page Down` and the scripture keys stay as they are.

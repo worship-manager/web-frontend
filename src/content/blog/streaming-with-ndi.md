@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Streaming with NDI Output"
-snippet: "Send Worship Manager’s display into OBS, vMix, and other NDI-ready tools for your live stream"
+title: "Sending Worship Manager to OBS or vMix with NDI"
+snippet: "Put your song words, verses and slides in OBS, vMix or another program that takes NDI"
 image: {
     src: "/blog/streaming-with-ndi.webp",
-    alt: "NDI output active in Worship Manager settings"
+    alt: "The NDI settings in Worship Manager, with the output on"
 }
 publishDate: "2026-07-25 12:00"
 category: "Features"
@@ -12,66 +12,68 @@ author: "Worship Manager"
 tags: [features, ndi, streaming, obs]
 ---
 
-If your church streams, you probably already live in OBS, vMix, or a similar switcher. Worship Manager can send its output over **NDI** so lyrics, Scripture, and media show up as a network video source — no HDMI loop or window capture required.
+If you already stream with OBS, vMix or something similar, Worship Manager can send it the words and slides over your network. The video travels over NDI, so you need no extra cable and no window capture.
 
-## What NDI gives you
+NDI is part of the free version, with our logo on the picture. A [license](/pricing) takes the logo off.
 
-NDI (Network Device Interface) shares video across your LAN. With Worship Manager’s NDI output active, your streaming PC can add that source next to cameras and lower thirds.
+## Do you need NDI?
 
-Typical setup:
+Worship Manager can also stream by itself. The **Studio** tab, which needs a license, takes your cameras and sound and streams to YouTube, Facebook or another address. If you are starting from nothing, that is one program to learn instead of two.
 
-1. Booth PC runs Worship Manager (Present + NDI)
-2. Stream PC runs OBS / vMix on the same network
-3. Add the Worship Manager NDI source to your program mix
+Use NDI if you have a setup in OBS or vMix that you want to keep.
 
-## Start NDI from Settings
+## Check that NDI is on
 
-1. Open **Settings** in Worship Manager.
-2. Find the **NDI Output** section.
-3. Check status — you should see whether output is Active, Inactive, or Unavailable.
-4. Click **Start**.
-5. Optionally enable **Transparent NDI capture window** if you want alpha-friendly capture for compositing.
+Worship Manager starts NDI by itself soon after it opens. To check, open **Settings** and scroll to **NDI**.
 
-Use **Stop** when the stream ends, and **Refresh** if status looks stale.
+<picture>
+  <source srcset="/blog/streaming-with-ndi-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/streaming-with-ndi.webp" alt="The NDI section of Settings, marked On, with its source name and number of connections" width="1394" height="538" loading="lazy" />
+</picture>
 
-The status panel also shows useful diagnostics: SDK version, sender/source name, resolution, frame rate, connections, and any last error. That is the first place to look if OBS cannot see the feed.
+- **On**, at the top right, means the picture is being sent. If it says **Off**, click **Start**.
+- **Source name** is what to look for in the other program. It is the name of your computer followed by "Worship Manager Output".
+- **Connections** is how many programs are receiving it.
 
-## Add the source in OBS
+**Unavailable** means NDI could not start on this computer. The reason is shown at the bottom of the section.
 
-Exact menus vary by OBS version and NDI plugin, but the flow is:
+## Add it to OBS
 
-1. Install an NDI runtime / OBS NDI plugin if you do not already have one.
-2. In OBS, add a **NDI Source**.
-3. Select the Worship Manager sender from the source list.
-4. Size it in your scene (often full-frame for slides, or a smaller overlay layer).
+1. Install the NDI plugin for OBS, if you have not already.
+2. Add an **NDI Source** to your scene.
+3. Choose the source with "Worship Manager Output" in its name.
+4. Put it above your camera in the list of sources.
 
-vMix and other NDI-aware tools follow the same idea: add an NDI input and pick the Worship Manager source.
+In vMix, add an NDI input and choose the same source.
 
-## Present + NDI together
+## Put the words over a camera
 
-You can run the local **PRESENT** display for the sanctuary projectors and NDI for the stream at the same time. Operators still work from Preview / Program as usual — NDI mirrors the display content your stream needs.
+Leave **Transparent background** on in the NDI settings. The space around the words is then see-through, so your camera shows behind them. Turn it off, and click **Save changes**, if you would rather have a black background.
 
-If NDI fails to start (for example the NDI runtime is missing), Worship Manager surfaces a warning instead of crashing. Install/fix NDI support on that machine, then Start again from Settings.
+Large centered words suit a projector but cover the person speaking. You can give the stream a look of its own:
 
-## Network tips
+1. In the **Songs** tab, click the **…** button at the top right and choose **Song look**.
+2. Click **Stream**, then turn on **Different look on the stream**. The words move to the bottom of the picture.
+3. Make any other changes and click **Save changes**.
 
-- Keep Worship Manager and the streaming PC on the same subnet
-- Prefer wired Ethernet for both machines when you can
-- Corporate or “guest” Wi‑Fi that blocks device discovery will prevent NDI from appearing
-- Note the sender / source name from the Settings panel when hunting in OBS
+Do the same for verses in **Scripture look**, which is behind the gear in the Bible tab.
 
-## When NDI is the right tool
+## Run the service as usual
 
-| Use NDI when… | Prefer a local display when… |
-| --- | --- |
-| You mix Worship Manager into a stream program | You only drive sanctuary projectors |
-| You want clean frames without capturing a window | You need the simplest possible Sunday setup |
-| Multiple destinations need the same output | One machine / one screen is enough |
+NDI and the room screen work at the same time. What you show in the room goes to OBS too.
 
-## Next steps
+If the room screen is off but a program is receiving the picture, the Room picture says **Live over NDI**. Someone may be watching, even with the projector off.
 
-- Make sure the control workflow is solid with [Preview vs Program](/blog/preview-vs-program)
-- Build the on-screen content via [songs](/blog/building-your-song-library), [scripture](/blog/presenting-scripture), and [media](/blog/importing-media)
-- Keep [keyboard shortcuts](/blog/keyboard-shortcuts-cheat-sheet) ready so stream and sanctuary stay in sync when the service moves fast
+## If the source does not appear
 
-NDI turns Worship Manager from “the projector app” into a proper source in your production graph — same lyrics the room sees, ready for the stream.
+- Check that both computers are on the same network. Guest Wi-Fi often stops devices from seeing each other.
+- Allow Worship Manager and OBS through the firewall on each computer.
+- Click **Stop** and then **Start** in the NDI settings.
+- Turn on **Details** and look at **Last error**.
+
+If the picture stutters, use a network cable instead of Wi-Fi.
+
+## Where to go next
+
+- [Building your song library](/blog/building-your-song-library)
+- [Presenting scripture](/blog/presenting-scripture)

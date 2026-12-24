@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Importing Media: Images, Videos, PDFs, and PowerPoints"
-snippet: "Bring welcome slides, lyric backgrounds, videos, and document decks into Worship Manager"
+title: "Importing pictures, videos, PDFs and PowerPoint files"
+snippet: "Bring in slides, backgrounds and videos, and show them in the room"
 image: {
     src: "/blog/importing-media.webp",
-    alt: "Images and an announcement deck in the Media tab"
+    alt: "Pictures and a slide deck in the Media tab, with the second slide live"
 }
 publishDate: "2026-07-04 12:00"
 category: "Tutorials"
@@ -12,93 +12,77 @@ author: "Worship Manager"
 tags: [tutorial, media, pdf, video]
 ---
 
-Songs and Scripture cover a lot of the service — media covers the rest: welcome slides, announcement decks, backgrounds, countdowns, and video. Worship Manager’s Media tab is where those files live.
-
-## Open the Media tab
-
-Press `Ctrl + M` or click **Media**.
-
-Across the top you will find:
-
-- **Import Media** — open a file picker
-- **VIDEO CAPTURE** — use a camera input
-- **Screen / desktop capture** — share another window or display
-- **Settings** — resize mode and video capture options
-
-The rest of the panel is your linked media library.
-
-## Supported media
-
-Worship Manager is built for the formats churches actually use:
-
-- **Images** — JPEG, PNG, WEBP, and similar
-- **Video** — MP4, MKV, and other common containers
-- **PDF** — imported and turned into navigable slides
-- **PowerPoint (PPTX)** — converted for presentation (LibreOffice is used under the hood)
-
-PDFs need no extra software. If a PowerPoint import fails, check that LibreOffice is installed — see the [getting started guide](/blog/getting-started).
+The Media tab holds the files you show: notices, sermon slides, backgrounds and videos.
 
 ## Import files
 
-You can either:
+Press `Ctrl + M` or click **Media**. Then click **Import media**, or drag files into the tab.
 
-1. Click **Import Media** and choose files, or
-2. Drag and drop files onto the Media panel
+You can bring in:
 
-Worship Manager copies/links them into its media store and generates thumbnails where it can. Large PDFs and presentations may take a moment — you will see loading state while that finishes.
+- pictures, such as JPEG, PNG and WebP
+- videos, such as MP4
+- PDF files
+- PowerPoint files (.pptx)
 
-### If a file already exists
+PowerPoint files need LibreOffice on the computer. The [getting started guide](/blog/getting-started) says how to install it. A long deck takes a moment, and its tile says **Importing…** until it is ready.
 
-When you import something with a name that is already in the library, Worship Manager asks whether to **Overwrite** or **Cancel**. Choose overwrite only when you intend to replace last week’s version.
+Worship Manager keeps its own copy, so the USB stick can come out once the import is done. That also means later changes to the original do not appear by themselves. Import the file again, and choose **Replace it** when the app says it already exists.
 
-## Present media
+## Show slides
 
-1. Click a file in the library — it appears in **Preview**.
-2. For multi-page PDFs / decks, pick the slide thumbnail you want.
-3. Confirm it in **Program** once it is live.
-4. Use the Program previous / next arrows to move through slides during announcements.
+Click a PDF or PowerPoint file and its slides open on the right.
 
-For video, Program gives you play, pause, seek, and volume so countdowns and lyric videos stay under your control.
+<picture>
+  <source srcset="/blog/importing-media-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/importing-media.webp" alt="The Media tab with a four-slide deck open and its second slide marked Live" width="2200" height="774" loading="lazy" />
+</picture>
 
-## Resize modes
+Click a slide to put it up in the room. The arrows under the **Room** picture go to the slide before or after.
 
-In Media **Settings**, set **Media Resize Mode**:
+If a song or a verse is up, its words stay on top of the slide. Click **Clear words** to take them away.
 
-| Mode | Best for |
+## Show pictures and videos
+
+Click the file once to see it in **Preview**. Click it again, or click **Show**, to put it up.
+
+While a video is up, there is a play and pause button under the **Room** picture. The time beside it opens sliders for position and volume.
+
+## Add media to a service
+
+Right-click a file and choose **Add to service**. On Sunday, **Next** shows it in its turn and goes through every slide of a deck.
+
+An item can also move on by itself. Right-click it in the service, choose **Note, theme and actions**, and look under **Move on**. A deck of notices can change slide every few seconds, and a video can bring up the next item when it ends.
+
+## Put a picture behind the words
+
+Right-click a picture and choose **Use as Bible background** or **Use as songs background**. It then appears behind every verse or every song. To take it off, open **Scripture look** or **Song look** and click **Remove picture**.
+
+## Choose how files fit the screen
+
+Click the gear at the top right of the tab to open **Media settings**. **Picture and video fit** has three choices:
+
+| Choice | What it does |
 | --- | --- |
-| **Contain** | Show the whole image/slide without cropping |
-| **Cover** | Fill the screen; edges may crop |
-| **Stretch** | Force exact fit (can distort) |
+| **Contain** | Shows the whole picture, with bars if the shape differs from the screen |
+| **Cover** | Fills the screen and may cut off the edges |
+| **Stretch** | Fills the screen by changing the shape of the picture |
 
-Contain is usually safest for slides with text. Cover works well for full-bleed backgrounds.
+Use **Contain** for slides with text on them.
 
-## Use media as overlay backgrounds
+## Show a camera or another window
 
-Right-click an image in the library for actions like:
+**Video capture** shows a camera, and **Screen capture** lets you pick a window or a screen. Both appear in **Preview** first.
 
-- **Pin** — keep it in the Pinned panel
-- Set as **Bible** or **Songs** overlay background
+To put the camera in a corner over a slide, right-click **Video capture** and choose **Show picture-in-picture**. Choose the camera, its resolution and the corner in **Media settings**.
 
-That is an easy way to brand lyric and Scripture screens without rebuilding content every week.
+Several cameras, a live stream and recording are in the **Studio** tab, which needs a [license](/pricing).
 
-## Video capture and picture-in-picture
+## Find a file again
 
-Click **VIDEO CAPTURE** to send a configured camera to the display. Right-click for Picture-in-Picture show/hide. In Media Settings (or the video settings section) you can:
+Type part of its name in **Search media**, or a kind of file such as `video`. To rename or delete a file, right-click it.
 
-- Choose the capture device
-- Set resolution (720p, 1080p, 4K presets, and more)
-- Position PiP in any corner
+## Where to go next
 
-Desktop / screen capture is available from the same toolbar when you need to show another app live.
-
-## Housekeeping
-
-- Rename or delete linked files from the library when sets change
-- Keep announcement PDFs dated in the filename (`2026-07-announcements.pdf`) so overwrite prompts make sense
-- Pin the two or three media items you know you will need mid-service
-
-## Next steps
-
-- Wire media into a full [first-service walkthrough](/blog/getting-started)
-- Send the display to your stream with [NDI output](/blog/streaming-with-ndi)
-- Keep [Preview vs Program](/blog/preview-vs-program) in mind when switching slides live
+- [Run a first service](/blog/getting-started)
+- [Send the picture to OBS or vMix](/blog/streaming-with-ndi)

@@ -1,10 +1,10 @@
 ---
 draft: false
-title: "Syncing Songs Between Computers"
-snippet: "Share your Worship Manager song library from one machine to another with Sync Songs"
+title: "Copying songs between computers"
+snippet: "Copy new and changed songs from one computer to another over your network"
 image: {
     src: "/blog/syncing-songs-between-computers.webp",
-    alt: "Choosing songs to copy in the Sync Songs dialog"
+    alt: "The Sync songs window with another computer in the list"
 }
 publishDate: "2026-07-11 12:00"
 category: "Tutorials"
@@ -12,64 +12,50 @@ author: "Worship Manager"
 tags: [tutorial, songs, sync, sharing]
 ---
 
-Worship teams rarely live on one laptop. Someone prep’s the set mid-week; someone else runs the booth on Sunday. **Sync Songs** moves your lyric library between Worship Manager installs on the same network without USB sticks or retyping.
+If one person types in the songs at home and another runs the screens on Sunday, both computers need the same library. **Sync songs** copies songs from one to the other over the network. Neither computer needs a license.
 
-## When to use Sync Songs
+It copies the words, section names, order, author, copyright and CCLI number. Pictures, videos and services are not copied.
 
-- Copy the office library onto the sanctuary computer before service
-- Share a new song the worship leader just added
-- Keep a backup machine roughly in sync with the main booth PC
+## Share from the computer that has the songs
 
-Sync is for **songs** (titles + lyric blocks). Media files are separate — import those on each machine (or from shared storage) as needed.
+1. Connect both computers to the same network.
+2. Open the **Songs** tab, click the **…** button at the top right, and choose **Sync songs**.
+3. Turn on **Share this computer's songs**.
 
-## Open Sync Songs
+You can close the window. Sharing stays on until you turn it off or close Worship Manager. While it is on, anyone on the network with Worship Manager can copy your songs.
 
-1. Go to the **Songs** tab (`Ctrl + S`).
-2. Click **SYNC SONGS**.
+## Copy them to the other computer
 
-You will see options to **start sharing** (this computer is the source) or paste a **share address** to receive from another computer.
+Open **Sync songs** there as well. The first computer appears under **Copy songs from**, usually within a few seconds.
 
-## Share from the source computer
+<picture>
+  <source srcset="/blog/syncing-songs-between-computers-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/syncing-songs-between-computers.webp" alt="The Sync songs window, listing a computer called Office laptop with 7 songs" width="1560" height="587" loading="lazy" />
+</picture>
 
-On the machine that already has the songs:
+Click it. Worship Manager compares the two libraries and lists only the songs that are new to you or different from yours.
 
-1. Click **start sharing**.
-2. Worship Manager shows a **Sharing Address**.
-3. Leave this dialog open while the other computer connects.
-4. When you are done, click **stop sharing**.
+<picture>
+  <source srcset="/blog/choose-songs-dark.webp" media="(prefers-color-scheme: dark)" />
+  <img src="/blog/choose-songs.webp" alt="Five new songs are ticked, and Amazing Grace is listed as different but not ticked" width="1560" height="964" loading="lazy" />
+</picture>
 
-Both computers need to reach each other on the local network (same Wi‑Fi/LAN, no guest isolation blocking device-to-device traffic).
+New songs are already ticked. Untick any you do not want, then click the button at the bottom, which says how many songs it will add.
 
-## Receive on the other computer
+## When both computers have the same song
 
-On the machine that needs the songs:
+A song that is on both computers with different words is listed under **Different from yours**. It is never ticked for you, because choosing it replaces your version.
 
-1. Open **SYNC SONGS**.
-2. Paste the sharing address into **Share Address**.
-3. Connect / receive — you will get a list of song titles available from the source.
-4. Filter the list if it is long.
-5. Check the songs you want (or select all).
-6. Finalize to save them into the local library.
+Click **Compare** to see the two versions side by side, with the differences marked. Tick the song if you want the other one.
 
-You do not have to import everything. Pull only the set list if that is all you need for Sunday.
+## If the other computer does not appear
 
-## A simple Sunday workflow
+- Check that sharing is still on, and that Worship Manager is open on both computers.
+- Check that both are on the same network. Guest Wi-Fi often stops computers from seeing each other.
+- Allow Worship Manager through the firewall.
+- Click **Type an address instead** and enter the address shown under the sharing switch on the first computer.
 
-1. Mid-week: build or update songs on the prep laptop.
-2. Before service: start sharing on the prep laptop (or the machine with the latest library).
-3. On the booth PC: receive, select the songs for this week, finalize.
-4. Stop sharing on the source.
-5. Spot-check titles and a lyric block or two in Present.
+## Where to go next
 
-## Tips and gotchas
-
-- Prefer a wired network or solid Wi‑Fi — flaky guest networks are the usual failure point
-- If the address does not connect, confirm both apps are open and that the firewall allows the connection
-- After sync, edit conflicts are just “whichever copy you keep” — sync again if someone edited the same song on two machines
-- Pin the service’s songs after import so they are one click away
-
-## Next steps
-
-- Organize what you synced in [Building Your Song Library](/blog/building-your-song-library)
-- Rehearse the set with [Preview vs Program](/blog/preview-vs-program)
-- If you stream, send Program out with [NDI](/blog/streaming-with-ndi)
+- [Building your song library](/blog/building-your-song-library)
+- [Run a first service](/blog/getting-started)
