@@ -65,53 +65,52 @@ export default function AccountComponent() {
   }, []);
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div>Loading your account…</div>;
   }
 
   if (!account) {
     if (error) {
-      return <div className="text-red-500">{error}</div>;
+      return <div className="is-problem">{error}</div>;
     }
-    return <div className="text-red-500">No account information</div>;
+    return <div className="is-problem">No account information</div>;
   }
 
   return (
     <>
-      <p className="text-red-500 text-sm">{error}</p>
-      <form className="text-left w-full mt-16 flex flex-col gap-4">
-        <label>
+      {error && <p className="is-problem">{error}</p>}
+      <form className="mb-6">
+        <label className="field">
           Name
           <input
             defaultValue={account.name}
             disabled={!isEditMode}
-            className="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
           />
         </label>
         <div>
-          <label>
+          <label className="field">
             Email
             <input
               defaultValue={account.email}
               disabled={!isEditMode}
-              className="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
             />
           </label>
           {!account.emailVerified && (
-            <div>
+            <div className="-mt-3 mb-5">
               {verificationSent ? (
-                <p className="text-green-500 text-sm mt-1">Verification email sent</p>
+                <p className="mt-2">Sent. Open the link in the email.</p>
               ) : (
                 <button
+                  type="button"
                   onClick={sendVerificationEmail}
-                  className="text-yellow-500 text-sm mt-1 underline">
-                  Verfiy your email. Click to send verification email.
+                  className="text-link mt-2">
+                  Send an email to confirm this address
                 </button>
               )}
             </div>
           )}
         </div>
-        <label>
-          Account Type
+        <label className="field">
+          License
           <input
             defaultValue={`${account.subscription} (Expires: ${
               account.subscriptionEndDate
@@ -119,7 +118,6 @@ export default function AccountComponent() {
                 : "NEVER"
             })`}
             disabled
-            className="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
           />
         </label>
       </form>

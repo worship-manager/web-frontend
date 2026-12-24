@@ -1,15 +1,312 @@
 ---
-import Container from "@components/container.astro";
-import Cta from "@components/cta.astro";
-import Features from "@components/features.astro";
-import Hero from "@components/hero.astro";
+import ServiceDemo from "@components/service-demo.astro";
+import Link from "@components/ui/link.astro";
+import Shot from "@components/ui/shot.astro";
 import Layout from "@layouts/Layout.astro";
+import { Image } from "astro:assets";
+import liveDark from "../assets/app/live-dark.webp";
+import liveLight from "../assets/app/live-light.webp";
+import liveNarrowDark from "../assets/app/live-narrow-dark.webp";
+import liveNarrowLight from "../assets/app/live-narrow-light.webp";
+import listenDark from "../assets/app/listen-dark.webp";
+import listenLight from "../assets/app/listen-light.webp";
+import phoneDark from "../assets/app/phone-dark.webp";
+import phoneLight from "../assets/app/phone-light.webp";
+import picturesDark from "../assets/app/pictures-dark.webp";
+import picturesLight from "../assets/app/pictures-light.webp";
+import picturesNarrowDark from "../assets/app/pictures-narrow-dark.webp";
+import picturesNarrowLight from "../assets/app/pictures-narrow-light.webp";
+import stage from "../assets/app/stage.webp";
+import verseDark from "../assets/app/verse-dark.webp";
+import verseLight from "../assets/app/verse-light.webp";
+
+const facts = [
+  ["Slides and video", "Drop in pictures, videos, PDFs or PowerPoint files. Each page of a deck becomes a slide you can click."],
+  ["No internet needed", "Songs, the Bible and your media are on the computer, and you can start without an account."],
+  ["The same songs everywhere", "Copy songs between computers on your network. It lists the ones that are new or different, and never replaces yours unless you choose it."],
+  ["Already using OBS or vMix?", "Send the words to them over NDI and keep the setup you have."],
+];
 ---
 
 <Layout title="">
-  <Container>
-    <Hero />
-    <Features />
-    <Cta />
-  </Container>
+  <main>
+    <section class="band-top hero">
+      <div class="wrap">
+        <div class="opening">
+          <h1>One person runs the songs, the scripture and the stream.</h1>
+          <div>
+            <p class="lede">
+              Worship Manager puts words on your church's screens and sends the service online. Try
+              it here: press Next.
+            </p>
+            <div class="actions">
+              <Link href="/download" data-primary>Download free</Link>
+              <Link href="/pricing" style="plain">See pricing</Link>
+            </div>
+          </div>
+        </div>
+        <ServiceDemo />
+      </div>
+    </section>
+
+    <section class="blue" id="features">
+      <div class="wrap">
+        <h2>If it's blue, people can see it.</h2>
+        <p class="lede">
+          Everything else stays grey, so you never have to guess what is on the screen behind you.
+        </p>
+      </div>
+      <div class="wrap window">
+        <Shot
+          light={liveLight}
+          dark={liveDark}
+          narrow={{ light: liveNarrowLight, dark: liveNarrowDark }}
+          sizes="(max-width: 88rem) 92vw, 1312px"
+          alt="Worship Manager during a service. The second verse of Amazing Grace is marked Live in the service list, on the room picture, on the stream picture and in the lyrics. The third verse is marked Next."
+        />
+      </div>
+    </section>
+
+    <section class="wrap verses">
+      <div class="verse-text">
+        <h2>Find the verse while the preacher is still saying it.</h2>
+        <p>
+          Type a reference, or just the words you remember. “For god so lo” brings up John 3:16.
+        </p>
+      </div>
+      <Shot class="verse-shot" light={verseLight} dark={verseDark} sizes="(max-width: 60rem) 92vw, 700px" alt="Typing “for god so lo” in the Bible tab lists John 3:16 first, then 1 John 4:11 and other verses with similar words." />
+      <div class="listen-text">
+        <h2>Or let it listen.</h2>
+        <p>
+          Worship Manager can follow the sermon and offer the verses it hears. Nothing goes up until
+          you click, and the sound is never saved or sent anywhere.
+        </p>
+      </div>
+      <Shot class="listen-shot" light={listenLight} dark={listenDark} sizes="(max-width: 60rem) 92vw, 500px" alt="A row reads Listening, beside Romans 8:3, a verse heard in the sermon and waiting in preview." />
+    </section>
+
+    <section class="band-top studio">
+      <div class="wrap">
+        <div class="studio-text">
+          <h2>The cameras are in the same window as the words.</h2>
+          <p>
+            Click a camera to put it on the stream. The same press of Next fills the room with the
+            verse and runs it as a caption under the pulpit online. Stream to YouTube, Facebook or
+            your own server, and record as you go, with a second copy that has no words on it. If
+            the video engine ever stops, the words stay up in the room.
+          </p>
+        </div>
+        <Shot light={picturesLight} dark={picturesDark} narrow={{ light: picturesNarrowLight, dark: picturesNarrowDark }} sizes="(max-width: 88rem) 92vw, 1312px" alt="John 3:16 fills the room picture and runs as a caption under the pulpit on the stream. Cameras called Pulpit, Band and Keys are below, with Pulpit marked Live." />
+      </div>
+    </section>
+
+    <section class="wrap hands">
+      <Shot class="phone" light={phoneLight} dark={phoneDark} sizes="320px" alt="The phone remote, showing the live words, the service order and a large Next button." />
+      <div class="hands-text">
+        <h2>Run it from the back row, or from the piano.</h2>
+        <p>
+          Scan a code and a phone on the same network becomes a remote, with the service order, songs,
+          Bible, cameras and a large Next button. There is nothing to install on it.
+        </p>
+        <Image src={stage} alt="The stage display: the current words large, the next verse below, and the time." widths={[480, 960]} sizes="(max-width: 60rem) 92vw, 620px" class="stage" />
+        <p>
+          People on stage get a screen of their own with the words, what comes next and the time. You
+          can send them a message or start a countdown that the congregation never sees.
+        </p>
+      </div>
+    </section>
+
+    <section class="wrap facts">
+      <h2>What you'd ask before Sunday</h2>
+      <dl>
+        {facts.map(([term, detail]) => <div><dt>{term}</dt><dd>{detail}</dd></div>)}
+      </dl>
+    </section>
+
+    <section class="band-top close">
+      <div class="wrap">
+        <h2>Free to use.</h2>
+        <div>
+          <div class="actions">
+            <Link href="/download">Download free</Link>
+            <Link href="/pricing" style="plain">Compare free and licensed</Link>
+          </div>
+          <p class="quiet">For Windows, macOS and Linux</p>
+        </div>
+      </div>
+    </section>
+  </main>
 </Layout>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.625rem;
+    margin-top: 1.5rem;
+  }
+  .hero {
+    padding-block: clamp(2rem, 4.5vw, 3.5rem) clamp(3.5rem, 6vw, 5.5rem);
+  }
+  .opening {
+    display: grid;
+    gap: 1.75rem 4rem;
+    align-items: end;
+    margin-bottom: clamp(2.25rem, 4vw, 3.25rem);
+  }
+
+  .blue {
+    scroll-margin-top: 0;
+    background: linear-gradient(var(--wm-live) calc(100% - 9rem), var(--wm-library) 0);
+    color: #fff;
+    padding-top: clamp(4rem, 8vw, 7rem);
+  }
+  .blue h2 {
+    max-width: 14ch;
+    font-size: clamp(2.75rem, 1.2rem + 6.4vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+  }
+  .blue .lede {
+    max-width: 38rem;
+    margin-top: 1.5rem;
+  }
+  .window {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+  }
+  .window :global(img) {
+    border-radius: 10px;
+    box-shadow: 0 24px 60px -20px rgb(10 14 60 / 45%);
+  }
+
+  .verses {
+    display: grid;
+    gap: 1.75rem clamp(2rem, 6vw, 6rem);
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+  .verses p,
+  .hands p,
+  .studio p {
+    max-width: 36rem;
+  }
+  .verses h2 + p,
+  .hands h2 + p,
+  .studio h2 + p {
+    margin-top: 1.25rem;
+  }
+  .verses :global(.verse-shot img) {
+    border: 1px solid var(--wm-line);
+    border-radius: 10px;
+  }
+  .listen-text {
+    margin-top: 2rem;
+  }
+  .verses :global(.listen-shot) {
+    align-self: center;
+    max-width: 36rem;
+    border-radius: 10px;
+    background: var(--wm-top);
+    padding: 1.25rem;
+  }
+
+  .studio {
+    padding-block: clamp(4rem, 8vw, 7rem);
+  }
+  .studio-text {
+    display: grid;
+    gap: 0 4rem;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .hands {
+    display: grid;
+    gap: 3rem clamp(3rem, 8vw, 8rem);
+    padding-block: clamp(4.5rem, 9vw, 8rem);
+  }
+  .hands :global(.phone) {
+    width: min(100%, 20rem);
+    border: 9px solid var(--wm-text);
+    border-radius: 34px;
+    overflow: hidden;
+  }
+  .hands :global(.stage) {
+    width: 100%;
+    max-width: 38.75rem;
+    height: auto;
+    margin-block: 2.75rem 1.25rem;
+    border-radius: 6px;
+  }
+
+  .facts {
+    padding-bottom: clamp(4.5rem, 9vw, 8rem);
+  }
+  dl {
+    display: grid;
+    gap: 0 clamp(2rem, 6vw, 6rem);
+    margin-top: 2.25rem;
+  }
+  dl div {
+    padding-block: 1.375rem;
+    border-top: 1px solid var(--wm-line);
+  }
+  dt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  dd {
+    max-width: 34rem;
+    margin-top: 0.25rem;
+    color: var(--wm-quiet);
+  }
+
+  .close {
+    padding-block: clamp(4rem, 8vw, 6.5rem);
+  }
+  .close .wrap {
+    display: grid;
+    gap: 1.5rem 4rem;
+  }
+  .close .actions {
+    margin-top: 0;
+  }
+  .close .quiet {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 60rem) {
+    .opening {
+      grid-template-columns: minmax(0, 2.1fr) minmax(20rem, 1fr);
+    }
+    .verses {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+      align-items: center;
+    }
+    .listen-text {
+      margin-top: 2.5rem;
+    }
+    .verses :global(.listen-shot) {
+      margin-top: 2.5rem;
+    }
+    .studio-text {
+      grid-template-columns: 1fr 1fr;
+      align-items: end;
+    }
+    .studio-text h2 + p {
+      margin-top: 0;
+    }
+    .hands {
+      grid-template-columns: auto minmax(0, 1fr);
+      align-items: center;
+      justify-content: start;
+      padding-inline-start: clamp(3rem, 12vw, 12rem);
+    }
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+    .close .wrap {
+      grid-template-columns: 1fr 1fr;
+      align-items: start;
+    }
+  }
+</style>

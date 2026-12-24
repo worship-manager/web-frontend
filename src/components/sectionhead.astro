@@ -1,12 +1,22 @@
 ---
-const { align = "center" } = Astro.props;
+/** The top of an ordinary page. */
 ---
 
-<div class:list={["mt-16", align === "center" && "text-center"]}>
-  <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight">
-    <slot name="title">Title</slot>
-  </h1>
-  <p class="text-lg mt-4 text-slate-600">
-    <slot name="desc">Some description goes here</slot>
-  </p>
+<div class="head">
+  <h1><slot name="title" /></h1>
+  {Astro.slots.has("desc") && <p class="lede quiet"><slot name="desc" /></p>}
 </div>
+
+<style>
+  .head {
+    padding-block: clamp(2.5rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 1.5rem + 3vw, 3.75rem);
+    line-height: 1.05;
+  }
+  .lede {
+    max-width: 40rem;
+    margin-top: 1rem;
+  }
+</style>

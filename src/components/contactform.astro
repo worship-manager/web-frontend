@@ -1,81 +1,22 @@
 ---
-import Button from "./ui/button.astro";
+import Button from "@components/ui/button.astro";
+import Field from "@components/ui/field.astro";
 ---
 
-<!-- To make this contact form work, create your free access key from https://web3forms.com/
-     Then you will get all form submissions in your email inbox. -->
-<form
-  action="https://api.web3forms.com/submit"
-  method="POST"
-  id="form"
-  class="needs-validation"
-  novalidate>
+<form action="https://api.web3forms.com/submit" method="POST" id="form" novalidate>
   <input type="hidden" name="access_key" value="1ec1841d-f7ad-4c75-8eb5-a586ef202477" />
-  <input type="checkbox" class="hidden" style="display:none" name="botcheck" />
-  <div class="mb-5">
-    <input
-      type="text"
-      placeholder="Full Name"
-      required
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
-      name="name"
-    />
-    <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
-      Please provide your full name.
-    </div>
-  </div>
-  <div class="mb-5">
-    <label for="email_address" class="sr-only">Email Address</label><input
-      id="email_address"
-      type="email"
-      placeholder="Email Address"
-      name="email"
-      required
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
-    />
-    <div class="empty-feedback text-red-400 text-sm mt-1">Please provide your email address.</div>
-    <div class="invalid-feedback text-red-400 text-sm mt-1">
-      Please provide a valid email address.
-    </div>
-  </div>
-  <div class="mb-3">
-    <textarea
-      name="message"
-      required
-      placeholder="Your Message"
-      class="w-full px-4 py-3 border-2 placeholder:text-gray-800 rounded-md outline-none h-36 focus:ring-4 border-gray-300 focus:border-gray-600 ring-gray-100"
-    ></textarea>
-    <div class="empty-feedback invalid-feedback text-red-400 text-sm mt-1">
-      Please enter your message.
-    </div>
-  </div>
-  <Button type="submit" size="lg" block>Send Message</Button>
-  <div id="result" class="mt-3 text-center"></div>
+  <input type="checkbox" hidden name="botcheck" />
+  <Field label="Full name" name="name" autocomplete="name" empty="Enter your full name." />
+  <Field label="Email" name="email" type="email" autocomplete="email" empty="Enter your email address." invalid="This email address is not complete." />
+  <Field label="Message" name="message" multiline empty="Write your message." />
+  <Button type="submit" block>Send message</Button>
+  <p id="result" class="form-result" role="status"></p>
 </form>
-
-<style>
-  .invalid-feedback,
-  .empty-feedback {
-    display: none;
-  }
-
-  .was-validated :placeholder-shown:invalid ~ .empty-feedback {
-    display: block;
-  }
-
-  .was-validated :not(:placeholder-shown):invalid ~ .invalid-feedback {
-    display: block;
-  }
-
-  .is-invalid,
-  .was-validated :invalid {
-    border-color: #dc3545;
-  }
-</style>
 
 <script is:inline>
   const form = document.getElementById("form");
   const result = document.getElementById("result");
+  const submit = form.querySelector("button");
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -88,7 +29,9 @@ import Button from "./ui/button.astro";
     const object = Object.fromEntries(formData);
     const json = JSON.stringify(object);
 
-    result.innerHTML = "Sending...";
+    submit.disabled = true;
+    result.classList.remove("is-problem");
+    result.textContent = "Sending…";
 
     fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -101,24 +44,20 @@ import Button from "./ui/button.astro";
       .then(async (response) => {
         let json = await response.json();
         if (response.status == 200) {
-          result.classList.add("text-green-500");
-          result.innerHTML = json.message;
+          result.textContent = "Message sent. We will reply by email.";
+          form.reset();
+          form.classList.remove("was-validated");
         } else {
           console.log(response);
-          result.classList.add("text-red-500");
-          result.innerHTML = json.message;
+          result.classList.add("is-problem");
+          result.textContent = json.message;
         }
       })
       .catch((error) => {
         console.log(error);
-        result.innerHTML = "Something went wrong!";
+        result.classList.add("is-problem");
+        result.textContent = "Could not reach the server. Check your connection and try again.";
       })
-      .then(function () {
-        form.reset();
-        form.classList.remove("was-validated");
-        setTimeout(() => {
-          result.style.display = "none";
-        }, 5000);
-      });
+      .finally(() => (submit.disabled = false));
   });
 </script>

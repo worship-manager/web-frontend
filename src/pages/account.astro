@@ -1,23 +1,13 @@
 ---
-import Container from "@components/container.astro";
-import Sectionhead from "@components/sectionhead.astro";
-import Layout from "@layouts/Layout.astro";
 import Account from "@components/account";
+import FormPage from "@components/formpage.astro";
 import Button from "@components/ui/button.astro";
 ---
 
-<Layout title="Account">
-  <Container>
-    <Sectionhead>
-      <Fragment slot="title">Account</Fragment>
-      <Fragment slot="desc">Manage your Worship Manager Account</Fragment>
-    </Sectionhead>
-    <div class="text-center max-w-lg mx-auto flex flex-col gap-8">
-      <Account client:only="react" />
-      <Button id="logout-btn">Logout</Button>
-    </div>
-  </Container>
-</Layout>
+<FormPage title="Your account">
+  <div class="mb-6"><Account client:only="react" /></div>
+  <Button id="logout-btn" style="plain">Log out</Button>
+</FormPage>
 
 <script>
   const reqUrl = import.meta.env.PUBLIC_SERVER_URL;

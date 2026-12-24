@@ -1,94 +1,129 @@
 ---
-import Container from "@components/container.astro";
 import Link from "@components/ui/link.astro";
-import Dropdown from "./dropdown.astro";
-import { Astronav, MenuItems, MenuIcon } from "astro-navbar";
+import Mark from "@components/ui/mark.astro";
 
-const menuitems = [
-  {
-    title: "Features",
-    path: "/#features",
-    children: [
-      // { title: "Action", path: "/" },
-      // { title: "Another action", path: "#" },
-      // { title: "Dropdown Submenu", path: "#" },
-      // { title: "404 Page", path: "/404" },
-    ],
-  },
-  {
-    title: "Pricing",
-    path: "/pricing",
-  },
-  {
-    title: "Download",
-    path: "/download",
-  },
-  {
-    title: "Blog",
-    path: "/blog",
-  },
-  {
-    title: "Contact",
-    path: "/contact",
-  },
+const pages = [
+  { title: "Features", path: "/#features" },
+  { title: "Pricing", path: "/pricing" },
+  { title: "Blog", path: "/blog" },
+  { title: "Contact", path: "/contact" },
 ];
+const here = Astro.url.pathname.replace(/\/$/, "");
+const current = (path: string) => (here === path || here.startsWith(`${path}/`) ? "page" : undefined);
 ---
 
-<Container>
-  <header class="flex flex-col lg:flex-row justify-between items-center my-5">
-    <Astronav>
-      <div class="flex w-full lg:w-auto items-center justify-between">
-        <a href="/" class="text-lg"
-          ><span class="font-bold text-slate-800">Worship</span><span class="text-slate-500"
-            >Manager</span
-          >
-        </a>
-        <div class="block lg:hidden">
-          <MenuIcon class="w-4 h-4 text-gray-800" />
-        </div>
-      </div>
-      <MenuItems class="hidden w-full lg:w-auto mt-2 lg:flex lg:mt-0">
-        <ul class="flex flex-col lg:flex-row lg:gap-3">
-          {
-            menuitems.map((item, index) => (
-              <>
-                {item.children && item.children.length > 0 && (
-                  <Dropdown
-                    title={item.title}
-                    children={item.children}
-                    lastItem={index === menuitems.length - 1}
-                  />
-                )}
-
-                {(!item.children || item.children.length == 0) && (
-                  <li>
-                    <a
-                      href={item.path}
-                      class:list={[
-                        "flex py-2 hover:text-gray-900 lg:px-3",
-                        item.path === "/download"
-                          ? "font-semibold text-slate-900"
-                          : "text-gray-600",
-                      ]}>
-                      {item.title}
-                    </a>
-                  </li>
-                )}
-              </>
-            ))
-          }
-        </ul>
-        <div class="lg:hidden flex items-center mt-3 gap-4">
-          <Link href="/auth/login" style="muted" block size="md">Log in</Link>
-          <Link href="/auth/signup" size="md" block>Sign up</Link>
-        </div>
-      </MenuItems>
-    </Astronav>
-    <div>
-      <div class="hidden lg:flex items-center gap-4">
-        <a href="/auth/login" style="muted" class="">Log in</a>
-        <Link href="/auth/signup" size="md">Sign up</Link>
-      </div>
+<header class="bar">
+  <div class="wrap bar-row">
+    <a href="/" class="brand"><Mark size={20} />Worship Manager</a>
+    <nav class="wide" aria-label="Main">
+      {pages.map(({ title, path }) => <a href={path} aria-current={current(path)}>{title}</a>)}
+    </nav>
+    <div class="wide account">
+      <a href="/auth/login">Log in</a>
+      <Link href="/download">Download</Link>
     </div>
-  </header>
-</Container>
+    <details class="menu">
+      <summary>Menu</summary>
+      <nav aria-label="Main">
+        {pages.map(({ title, path }) => <a href={path} aria-current={current(path)}>{title}</a>)}
+        <a href="/auth/login">Log in</a>
+        <a href="/auth/signup">Sign up</a>
+        <Link href="/download" block>Download</Link>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  // A link to a section of this page leaves the menu open otherwise.
+  const menu = document.querySelector<HTMLDetailsElement>("details.menu");
+  menu?.addEventListener("click", (event) => {
+    if ((event.target as HTMLElement).closest("a")) menu.open = false;
+  });
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !menu?.open) return;
+    menu.open = false;
+    menu.querySelector("summary")?.focus();
+  });
+</script>
+
+<style>
+  .bar {
+    position: relative;
+    z-index: 10;
+    background: var(--wm-top);
+  }
+  .bar-row {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    min-height: 4.5rem;
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+  .wide {
+    display: none;
+  }
+  .bar nav a:not(.btn),
+  .account > a:first-child {
+    border-radius: 6px;
+    padding: 0.5rem 0.75rem;
+  }
+  .bar nav a:not(.btn):hover,
+  .account > a:first-child:hover {
+    background: var(--wm-hover);
+  }
+  .bar nav a[aria-current] {
+    font-weight: 600;
+  }
+  .menu {
+    margin-left: auto;
+  }
+  .menu summary {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 1rem;
+    border-radius: 6px;
+    background: var(--wm-button);
+    font-weight: 500;
+    list-style: none;
+    cursor: pointer;
+  }
+  .menu summary::-webkit-details-marker {
+    display: none;
+  }
+  .menu nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: grid;
+    gap: 0.25rem;
+    padding: 0.5rem clamp(0.5rem, 3.2vw, 2.25rem) 1.5rem;
+    border-bottom: 1px solid var(--wm-line);
+    background: var(--wm-top);
+    font-size: 1.125rem;
+  }
+  .menu nav .btn {
+    margin-top: 0.5rem;
+  }
+  @media (min-width: 52rem) {
+    .wide {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+    .account {
+      gap: 0.75rem;
+      margin-left: auto;
+    }
+    .menu {
+      display: none;
+    }
+  }
+</style>

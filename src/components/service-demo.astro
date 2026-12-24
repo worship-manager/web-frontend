@@ -1,0 +1,347 @@
+---
+/** A small service to run: one press of Next changes the room and the stream together. */
+import { getImage } from "astro:assets";
+import pulpit from "../assets/cameras/pulpit.jpg";
+import band from "../assets/cameras/band.jpg";
+import keys from "../assets/cameras/keys.jpg";
+
+const cues = [
+  { item: "Amazing Grace", part: "Verse 1", words: ["Amazing grace, how sweet the sound", "That saved a wretch like me"] },
+  { item: "Amazing Grace", part: "Verse 2", words: ["I once was lost, but now am found", "Was blind, but now I see"] },
+  { item: "Amazing Grace", part: "Verse 3", words: ["'Twas grace that taught my heart to fear", "And grace my fears relieved"] },
+  { item: "John 3:16 (KJV)", part: "Scripture", words: ["For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life."] },
+  { item: "It Is Well with My Soul", part: "Chorus", words: ["It is well with my soul"] },
+];
+const cameras = await Promise.all(
+  [
+    { name: "Pulpit", src: pulpit },
+    { name: "Band", src: band },
+    { name: "Keys", src: keys },
+  ].map(async ({ name, src }) => ({
+    name,
+    large: (await getImage({ src, width: 960, height: 540, fit: "cover", format: "webp" })).src,
+    small: (await getImage({ src, width: 240, height: 135, fit: "cover", format: "webp" })).src,
+  })),
+);
+const START = 0;
+const CAMERA = 1;
+---
+
+<section class="desk" aria-label="Try running a service" data-cues={JSON.stringify(cues)}>
+  <div class="order">
+    <h2>Sunday morning</h2>
+    <ol>
+      {
+        cues.map(({ item, part, words }, i) => (
+          <li>
+            <button type="button" class="row" data-cue={i} aria-current={i === START ? "true" : undefined}>
+              <span class="row-words">{words[0]}</span>
+              <span class="row-part">{part === "Scripture" ? "John 3:16" : part}</span>
+              <span class="row-live">Live</span>
+            </button>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+
+  <div class="steps">
+    <button type="button" class="btn btn-plain" data-step="-1" disabled>Back</button>
+    <button type="button" class="btn btn-primary next" data-step="1">
+      <b>Next</b><span data-upcoming>{cues[START + 1].item}, {cues[START + 1].part}</span>
+    </button>
+  </div>
+
+  <div class="room">
+    <h2>Room <span class="live-tag">Live</span></h2>
+    <div class="screen">
+      <p class="room-words" data-words>{cues[START].words.map((line) => <span>{line}</span>)}</p>
+    </div>
+  </div>
+
+  <div class="stream">
+    <h2>Stream <span class="live-tag">Live</span></h2>
+    <div class="screen">
+      {cameras.map(({ large }, i) => <img src={large} alt="" width="960" height="540" data-picture={i} data-on={i === CAMERA ? "" : undefined} />)}
+      <p class="stream-words" data-words>{cues[START].words.map((line) => <span>{line}</span>)}</p>
+    </div>
+    <div class="cameras" role="group" aria-label="Camera on the stream">
+      {
+        cameras.map(({ name, small }, i) => (
+          <button type="button" data-camera={i} aria-pressed={i === CAMERA ? "true" : "false"}>
+            <img src={small} alt="" width="240" height="135" />
+            <span>{name} <i class="live-tag">Live</i></span>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+  <p class="sr-only" role="status" data-said></p>
+</section>
+
+<script>
+  type Cue = { item: string; part: string; words: string[] };
+  const desk = document.querySelector<HTMLElement>(".desk")!;
+  const cues: Cue[] = JSON.parse(desk.dataset.cues!);
+  const steps = [...desk.querySelectorAll<HTMLButtonElement>("[data-step]")];
+  const upcoming = desk.querySelector<HTMLElement>("[data-upcoming]")!;
+  const said = desk.querySelector<HTMLElement>("[data-said]")!;
+  let at = 0;
+
+  function show(next: number) {
+    at = Math.max(0, Math.min(cues.length - 1, next));
+    const { item, words } = cues[at];
+    for (const place of desk.querySelectorAll<HTMLElement>("[data-words]")) {
+      place.replaceChildren(
+        ...words.map((line) => Object.assign(document.createElement("span"), { textContent: line })),
+      );
+      place.toggleAttribute("data-long", words[0].length > 60);
+      place.animate([{ opacity: 0 }, { opacity: 1 }], {
+        duration: matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 300,
+        easing: "ease-in-out",
+      });
+    }
+    for (const row of desk.querySelectorAll<HTMLElement>("[data-cue]")) {
+      if (Number(row.dataset.cue) === at) row.setAttribute("aria-current", "true");
+      else row.removeAttribute("aria-current");
+    }
+    const after = cues[at + 1];
+    upcoming.textContent = after ? `${after.item}, ${after.part}` : "Start again";
+    steps[0].disabled = at === 0;
+    said.textContent = `Live in the room and on the stream: ${item}. ${words.join(" ")}`;
+  }
+
+  for (const step of steps) {
+    step.addEventListener("click", () => {
+      const isBack = step.dataset.step === "-1";
+      show(isBack ? at - 1 : at === cues.length - 1 ? 0 : at + 1);
+      if (step.disabled) steps[1].focus();
+    });
+  }
+  for (const row of desk.querySelectorAll<HTMLElement>("[data-cue]")) {
+    row.addEventListener("click", () => show(Number(row.dataset.cue)));
+  }
+  for (const camera of desk.querySelectorAll<HTMLElement>("[data-camera]")) {
+    camera.addEventListener("click", () => {
+      for (const other of desk.querySelectorAll<HTMLElement>("[data-camera]")) {
+        other.setAttribute("aria-pressed", String(other === camera));
+      }
+      for (const picture of desk.querySelectorAll<HTMLElement>("[data-picture]")) {
+        picture.toggleAttribute("data-on", picture.dataset.picture === camera.dataset.camera);
+      }
+    });
+  }
+</script>
+
+<style>
+  .desk {
+    display: grid;
+    grid-template:
+      "order room stream" 1fr
+      "steps room stream" auto / minmax(17rem, 0.78fr) 1.55fr 1.05fr;
+    gap: 1rem 1.75rem;
+  }
+  .order {
+    grid-area: order;
+  }
+  .steps {
+    grid-area: steps;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.5rem;
+  }
+  .room {
+    grid-area: room;
+  }
+  .stream {
+    grid-area: stream;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    height: 1.75rem;
+    margin-bottom: 0.625rem;
+    font-size: 1rem;
+    letter-spacing: 0;
+  }
+
+  .screen {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border-radius: 4px;
+    outline: 3px solid var(--wm-live);
+    outline-offset: 3px;
+    background: #000;
+    color: #fff;
+    container-type: inline-size;
+  }
+  .screen img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border-radius: 4px;
+    object-fit: cover;
+    opacity: 0;
+    transition: opacity 300ms ease-in-out;
+  }
+  .screen img[data-on] {
+    opacity: 1;
+  }
+  .room-words {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 0 6cqw;
+    font-size: 6.3cqw;
+    font-weight: 700;
+    line-height: 1.18;
+    letter-spacing: -0.015em;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .room-words[data-long] {
+    font-size: 5cqw;
+  }
+  .stream-words {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 3cqw 4cqw;
+    border-radius: 0 0 4px 4px;
+    background: rgb(0 0 0 / 68%);
+    font-size: 4.4cqw;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    text-wrap: balance;
+  }
+  .stream-words[data-long] {
+    font-size: 3.5cqw;
+  }
+  [data-words] :global(span) {
+    display: block;
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 6px;
+    line-height: 1.35;
+    text-align: left;
+    transition: background-color 150ms;
+  }
+  .row:hover {
+    background: var(--wm-hover);
+  }
+  .row-words {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .row-part {
+    grid-row: 2;
+    color: var(--wm-quiet);
+    font-size: 0.875rem;
+  }
+  .row-live {
+    visibility: hidden;
+    padding-left: 0.75rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+  .row[aria-current] {
+    background: var(--wm-live);
+    color: #fff;
+  }
+  .row[aria-current] .row-part {
+    color: #dfe2fb;
+  }
+  .row[aria-current] .row-live {
+    visibility: visible;
+  }
+  .row:focus-visible {
+    outline-color: var(--wm-text);
+    outline-offset: 2px;
+  }
+
+  .steps .btn {
+    min-height: 3.75rem;
+  }
+  .steps .btn:disabled {
+    cursor: default;
+  }
+  .next {
+    flex-direction: column;
+    gap: 0;
+  }
+  .next b {
+    font-size: 1.125rem;
+    font-weight: 600;
+  }
+  .next {
+    min-width: 0;
+  }
+  .next span {
+    overflow: hidden;
+    max-width: 100%;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 0.875rem;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  .cameras {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.75rem;
+    margin-top: 1.125rem;
+    font-size: 0.875rem;
+  }
+  .cameras button {
+    text-align: left;
+  }
+  .cameras img {
+    width: 100%;
+    margin-bottom: 0.5rem;
+    border-radius: 4px;
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+  }
+  .cameras button:hover img {
+    outline-color: var(--wm-quiet);
+  }
+  .cameras button[aria-pressed="true"] img {
+    outline-color: var(--wm-live);
+  }
+  .cameras span {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.375rem;
+  }
+  .cameras .live-tag {
+    font-style: normal;
+  }
+  .cameras button[aria-pressed="false"] .live-tag {
+    display: none;
+  }
+
+  @media (max-width: 68rem) {
+    .desk {
+      grid-template: "room stream" "steps steps" "order order" / 1.35fr 1fr;
+      row-gap: 1.5rem;
+    }
+  }
+  @media (max-width: 40rem) {
+    .desk {
+      grid-template: "room" "steps" "stream" "order" / minmax(0, 1fr);
+    }
+  }
+</style>

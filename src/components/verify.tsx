@@ -46,10 +46,10 @@ function useVerificaiton() {
 export default function VerifyEmailComponent() {
   const { isLoading, msg, isError } = useVerificaiton();
   return (
-    <div className="text-center">
-      {isLoading && <div>Loading...</div>}
-      {!isLoading && isError && <div className="text-red-500">{msg}</div>}
-      {!isLoading && !isError && <div className="text-green-500">{msg}</div>}
+    <div>
+      {isLoading && <div>Checking your link…</div>}
+      {!isLoading && isError && <div className="is-problem">{msg}</div>}
+      {!isLoading && !isError && <div>{msg}</div>}
     </div>
   );
 }

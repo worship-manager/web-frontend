@@ -1,0 +1,57 @@
+---
+/** A capture of the app, in the visitor's own light or dark, and a closer crop for small screens. */
+import type { ImageMetadata } from "astro";
+import { getImage } from "astro:assets";
+
+interface Props {
+  light: ImageMetadata;
+  dark: ImageMetadata;
+  narrow?: { light: ImageMetadata; dark: ImageMetadata };
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { light, dark, narrow, alt, sizes, eager, class: className } = Astro.props;
+const set = async (src: ImageMetadata) => {
+  const widths = [640, 960, 1440, 2000, 2880].filter((width) => width < src.width);
+  return getImage({ src, widths: [...widths, src.width], sizes, format: "webp", quality: 86 });
+};
+const DARK = "(prefers-color-scheme: dark)";
+const SMALL = "(max-width: 40rem)";
+const [l, d] = await Promise.all([set(light), set(dark)]);
+const small = narrow && (await Promise.all([set(narrow.light), set(narrow.dark)]));
+---
+
+<picture class={className}>
+  {
+    small && (
+      <>
+        <source media={`${SMALL} and ${DARK}`} srcset={small[1].srcSet.attribute} sizes="100vw" width={narrow.dark.width} height={narrow.dark.height} />
+        <source media={SMALL} srcset={small[0].srcSet.attribute} sizes="100vw" width={narrow.light.width} height={narrow.light.height} />
+      </>
+    )
+  }
+  <source media={DARK} srcset={d.srcSet.attribute} sizes={sizes} />
+  <img
+    src={l.src}
+    srcset={l.srcSet.attribute}
+    sizes={sizes}
+    width={light.width}
+    height={light.height}
+    alt={alt}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+  />
+</picture>
+
+<style>
+  picture,
+  img {
+    display: block;
+  }
+  img {
+    width: 100%;
+    height: auto;
+  }
+</style>

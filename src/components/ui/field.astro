@@ -1,0 +1,27 @@
+---
+interface Props {
+  label: string;
+  name: string;
+  type?: string;
+  empty?: string;
+  invalid?: string;
+  multiline?: boolean;
+  [x: string]: any;
+}
+const { label, name, type = "text", empty, invalid, multiline, ...rest } = Astro.props;
+const id = `field-${name}`;
+// The messages in global.css depend on :placeholder-shown, so there is always a placeholder.
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  {
+    multiline ? (
+      <textarea id={id} name={name} placeholder=" " required {...rest} />
+    ) : (
+      <input id={id} name={name} type={type} placeholder=" " required {...rest} />
+    )
+  }
+  {empty && <p class="field-problem when-empty">{empty}</p>}
+  {invalid && <p class="field-problem when-invalid">{invalid}</p>}
+</div>

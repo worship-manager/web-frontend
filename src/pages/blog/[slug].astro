@@ -1,7 +1,7 @@
 ---
 import { getCollection, render } from "astro:content";
 import Layout from "@layouts/Layout.astro";
-import Container from "@components/container.astro";
+import { getFormattedDate } from "@utils/all";
 
 // Generate a new path for every collection entry
 export async function getStaticPaths() {
@@ -17,37 +17,32 @@ const { entry } = Astro.props;
 const { Content } = await render(entry);
 ---
 
-<Layout title={entry.data.title}>
-  <Container>
-    <div class="mx-auto max-w-3xl mt-14">
-      <span class="text-blue-400 uppercase tracking-wider text-sm font-medium">
-        {entry.data.category}
-      </span>
-      <h1 class="text-4xl lg:text-5xl font-bold lg:tracking-tight mt-1 lg:leading-tight">
-        {entry.data.title}
-      </h1>
-      <div class="flex gap-2 mt-3 items-center flex-wrap md:flex-nowrap">
-        <span class="text-gray-400">
-          {entry.data.author}
-        </span>
-        <span class="text-gray-400">•</span>
-        <time class="text-gray-400" datetime={entry.data.publishDate.toISOString()}>
-          {entry.data.publishDate.toDateString()}
-        </time>
-        <span class="text-gray-400 hidden md:block">•</span>
-        <div class="w-full md:w-auto flex flex-wrap gap-3">
-          {entry.data.tags.map((tag) => <span class="text-sm text-gray-500">#{tag}</span>)}
-        </div>
-      </div>
-    </div>
-
-    <div class="mx-auto prose prose-lg mt-6 max-w-3xl">
+<Layout title={entry.data.title} description={entry.data.snippet}>
+  <main class="wrap on-library article">
+    <h1>{entry.data.title}</h1>
+    <p class="quiet by">
+      By {entry.data.author}, <time datetime={entry.data.publishDate.toISOString()}>{getFormattedDate(entry.data.publishDate)}</time>
+    </p>
+    <div class="prose prose-lg max-w-none">
       <Content />
     </div>
-    <div class="text-center mt-8">
-      <a href="/blog" class="bg-gray-100 px-5 py-3 rounded-md hover:bg-gray-200 transition"
-        >← Back to Blog</a
-      >
-    </div>
-  </Container>
+    <p class="back"><a href="/blog" class="btn btn-plain">All articles</a></p>
+  </main>
 </Layout>
+
+<style>
+  .article {
+    max-width: 50rem;
+    padding-block: clamp(2.5rem, 6vw, 5rem);
+  }
+  h1 {
+    font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.25rem);
+    line-height: 1.08;
+  }
+  .by {
+    margin-block: 1rem 2rem;
+  }
+  .back {
+    margin-top: 3rem;
+  }
+</style>

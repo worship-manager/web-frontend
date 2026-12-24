@@ -2,20 +2,23 @@
 import { SEO } from "astro-seo";
 import Footer from "@components/footer.astro";
 import Navbar from "@components/navbar/navbar.astro";
-import "@fontsource-variable/inter/index.css";
 import "../styles/global.css";
 
 export interface Props {
   title: string;
+  description?: string;
 }
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site).toString();
 
 const resolvedImageWithDomain = new URL("/opengraph.png", Astro.site).toString();
 
-const { title } = Astro.props;
+const {
+  title,
+  description = "Presentation software for churches. Put songs, Bible verses, slides and video on the room screen, then film, stream and record the service from the same window. Windows, macOS and Linux.",
+} = Astro.props;
 
-const makeTitle = title ? title + " | " + "Worship Worship" : "Worship Manager | Official Website";
+const makeTitle = title ? title + " | Worship Manager" : "Worship Manager | Church presentation and streaming software";
 ---
 
 <!doctype html>
@@ -23,13 +26,14 @@ const makeTitle = title ? title + " | " + "Worship Worship" : "Worship Manager |
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.ico" />
+    <link rel="icon" href="/favicon.ico" />
+    <meta name="theme-color" content="#e6e9ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1c1f27" media="(prefers-color-scheme: dark)" />
     <meta name="generator" content={Astro.generator} />
 
-    <!-- <link rel="preload" as="image" href={src} alt="Hero" /> -->
     <SEO
       title={makeTitle}
-      description="Worship Manager, Presentation software for church services and sermons. Present bible verses (scripture), songs, images, videos and camera feeds from your laptop or desktop using Windows, macOS or Linux. Download the fast and easy to use desktop app on worshipmanager.org."
+      description={description}
       canonical={canonicalURL}
       openGraph={{
         basic: {
@@ -39,7 +43,7 @@ const makeTitle = title ? title + " | " + "Worship Worship" : "Worship Manager |
           image: resolvedImageWithDomain,
         },
         image: {
-          alt: "Worship Manager Official Website",
+          alt: "Worship Manager showing the words of Amazing Grace in the room and on the stream",
         },
       }}
     />
@@ -48,12 +52,5 @@ const makeTitle = title ? title + " | " + "Worship Worship" : "Worship Manager |
     <Navbar />
     <slot />
     <Footer />
-    <style is:global>
-      /* Improve Page speed */
-      /* https://css-tricks.com/almanac/properties/c/content-visibility/ */
-      img {
-        content-visibility: auto;
-      }
-    </style>
   </body>
 </html>
