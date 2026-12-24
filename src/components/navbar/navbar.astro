@@ -9,6 +9,8 @@ const pages = [
   { title: "Contact", path: "/contact" },
 ];
 const here = Astro.url.pathname.replace(/\/$/, "");
+// The account page sends anyone who is not logged in away.
+const isAccount = here === "/account";
 const current = (path: string) => (here === path || here.startsWith(`${path}/`) ? "page" : undefined);
 ---
 
@@ -19,15 +21,15 @@ const current = (path: string) => (here === path || here.startsWith(`${path}/`) 
       {pages.map(({ title, path }) => <a href={path} aria-current={current(path)}>{title}</a>)}
     </nav>
     <div class="wide account">
-      <a href="/auth/login">Log in</a>
+      {isAccount ? <a href="/account" aria-current="page">Account</a> : <a href="/auth/login">Log in</a>}
       <Link href="/download">Download</Link>
     </div>
     <details class="menu">
       <summary>Menu</summary>
       <nav aria-label="Main">
         {pages.map(({ title, path }) => <a href={path} aria-current={current(path)}>{title}</a>)}
-        <a href="/auth/login">Log in</a>
-        <a href="/auth/signup">Sign up</a>
+        {isAccount ? <a href="/account" aria-current="page">Account</a> : <a href="/auth/login">Log in</a>}
+        {!isAccount && <a href="/auth/signup">Sign up</a>}
         <Link href="/download" block>Download</Link>
       </nav>
     </details>

@@ -33,7 +33,7 @@ None of this passes through our servers.
 
 ## What we collect
 
-**Your account.** Your name, email address and password. We store the password only as a hash, which means we cannot read it. We also record whether you have confirmed your email address, and when each logged-in session expires.
+**Your account.** Your name, email address and password. We store the password only as a hash, which means we cannot read it. We also record whether you have confirmed your email address, and for each device you log in on, what kind it is (such as "Chrome on Windows"), when you logged in and when that login expires.
 
 **Your payments.** What you bought, the amount, the date, the payment method type, whether the payment succeeded, and Paystack's reference numbers. You enter your card or bank details with Paystack. We never receive your full card number.
 

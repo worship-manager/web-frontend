@@ -424,8 +424,8 @@ function Devices() {
   return (
     <>
       <p className="mb-6">
-        Log out any you do not recognize or no longer have. The app can keep its license on that
-        computer until it next checks with us.
+        Log out any you do not recognize or no longer have. The app logs out, and loses its license,
+        the next time it starts with an internet connection.
       </p>
       <ul>
         {devices.map((device) => {
