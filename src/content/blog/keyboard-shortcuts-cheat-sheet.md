@@ -33,11 +33,14 @@ Presentation clickers send Page Up and Page Down, so most of them work as soon a
 | Action | Keys |
 | --- | --- |
 | Clear words | `Ctrl + X` |
+| Clear slides and video | `Ctrl + F` |
 | Clear everything | `Ctrl + D` |
 | Room screen on or off | `Ctrl + T` |
 | Show the previewed words | `Ctrl + Enter` |
 
-**Clear words** takes away a song or a verse and leaves the slide or video behind it. **Clear everything** leaves the screen empty.
+**Clear words** takes away a song or a verse and leaves the slide or video behind it. **Clear slides and video** does the opposite and keeps the words up. **Clear everything** leaves the screen empty.
+
+`Ctrl + F` needs version 0.10.1 or later. In 0.10.0 it does nothing.
 
 ## Switch tabs
 
