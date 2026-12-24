@@ -1,35 +1,107 @@
 ---
 import Account from "@components/account";
-import FormPage from "@components/formpage.astro";
-import Button from "@components/ui/button.astro";
+import Layout from "@layouts/Layout.astro";
 ---
 
-<FormPage title="Your account">
-  <div class="mb-6"><Account client:only="react" /></div>
-  <Button id="logout-btn" style="plain">Log out</Button>
-</FormPage>
+<Layout title="Your account">
+  <main>
+    <div class="band-top">
+      <div class="wrap column top"><h1>Your account</h1></div>
+    </div>
+    <div class="wrap column on-library body">
+      <Account client:only="react"><p slot="fallback">Loading your account…</p></Account>
+    </div>
+  </main>
+</Layout>
 
-<script>
-  const reqUrl = import.meta.env.PUBLIC_SERVER_URL;
-  const logoutButton = document.getElementById("logout-btn") as HTMLButtonElement;
+<style>
+  .column {
+    max-width: 64rem;
+  }
+  .top {
+    padding-block: clamp(2rem, 5vw, 3.5rem);
+  }
+  h1 {
+    font-size: clamp(2.25rem, 1.8rem + 1.6vw, 3rem);
+  }
+  .body {
+    min-height: 60vh;
+    padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(4rem, 8vw, 6rem);
+  }
 
-  logoutButton.addEventListener("click", (e) => {
-    e.preventDefault();
-    (e.target as HTMLButtonElement).disabled = true;
-    fetch(reqUrl + "/api/user/logout", { method: "POST", credentials: "include", mode: "cors" })
-      .then(async (res) => {
-        if (res.status != 200) {
-          console.log(res.status, await res.text());
-          const json = await res.json();
-          console.error(json);
-          return;
-        }
-        const data = await res.text();
-        console.log(data);
-      })
-      .catch((e) => console.error(e))
-      .finally(() => {
-        setTimeout(() => (window.location.href = "/"), 3000);
-      });
-  });
-</script>
+  /* The React parts have no scope of their own. */
+  .body :global(.account-section) {
+    display: grid;
+    gap: 1rem 3rem;
+    padding-block: clamp(1.75rem, 4vw, 2.5rem);
+  }
+  .body :global(.account-section + .account-section) {
+    border-top: 1px solid var(--wm-line);
+  }
+  .body :global(.account-section > *) {
+    min-width: 0;
+  }
+  .body :global(.account-section > div > p) {
+    max-width: 36rem;
+  }
+  .body :global(h2) {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    letter-spacing: -0.01em;
+  }
+  .body :global(.account-license) {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  .body :global(.account-row) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .body :global(.account-row p) {
+    min-width: 0;
+  }
+  .body :global(.account-row > :not(p)) {
+    flex: none;
+  }
+  .body :global(.account-row p span) {
+    display: block;
+  }
+  .body :global(.account-value) {
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+  .body :global(.account-row:not(:first-child)) {
+    margin-top: 1.25rem;
+  }
+  .body :global(.account-row-form),
+  .body :global(.account-section form) {
+    max-width: 28rem;
+  }
+  .body :global(.account-row-form + .account-row) {
+    margin-top: 1.75rem;
+  }
+  .body :global(.account-notice) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    margin-top: 0.5rem;
+    border-radius: 8px;
+    background: var(--wm-field);
+    padding: 1.25rem 1.5rem;
+  }
+  .body :global(.account-notice > div) {
+    flex: 1 1 20rem;
+    overflow-wrap: anywhere;
+  }
+  @media (min-width: 48rem) {
+    .body :global(.account-section) {
+      grid-template-columns: 14rem minmax(0, 1fr);
+    }
+  }
+</style>
