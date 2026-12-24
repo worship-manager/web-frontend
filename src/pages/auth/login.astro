@@ -10,6 +10,8 @@ import Loginform from "@components/loginform.astro";
 </FormPage>
 
 <script>
+  import { afterLogin } from "@utils/after-login";
+
   const reqUrl = import.meta.env.PUBLIC_SERVER_URL;
   fetch(reqUrl + "/api/user/session", {
     method: "GET",
@@ -20,8 +22,7 @@ import Loginform from "@components/loginform.astro";
       if (res.status == 200) {
         const json = await res.json();
         if (json.isActive) {
-          const redirect = new URLSearchParams(window.location.search).get("redirect");
-          window.location.href = decodeURIComponent(redirect ?? "/account");
+          location.href = afterLogin();
         }
       }
     })

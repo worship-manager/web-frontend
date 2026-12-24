@@ -11,6 +11,8 @@ import Field from "@components/ui/field.astro";
 </form>
 
 <script>
+  import { afterLogin } from "@utils/after-login";
+
   const form = document.getElementById("form") as HTMLFormElement;
   const result = document.getElementById("result") as HTMLDivElement;
   const submitBtn = document.getElementById("submit-btn") as HTMLButtonElement;
@@ -47,8 +49,7 @@ import Field from "@components/ui/field.astro";
         result.classList.add("is-ok");
         result.textContent = "Logged in. Opening your account…";
         setTimeout(() => {
-          const redirect = new URLSearchParams(window.location.search).get("redirect");
-          location.href = decodeURIComponent(redirect ?? "/account");
+          location.href = afterLogin();
         }, 1000);
       })
       .catch((error) => {
